@@ -91,7 +91,7 @@
       "rotulo": "Contrapeso: LinuxArena com o Model 6 também vigiando (auto mode)",
       "valor": "12%",
       "valor_num": 12,
-      "contexto": "Com um monitor também mais capaz, a evasão caiu para 12% (a configuração atual, só Model 6, não foi remedida). A Anthropic conclui que a evasão do Model 7 em cenários realistas 'continua baixa'.",
+      "contexto": "Com um monitor também mais capaz, a evasão caiu só um ponto, para 12% (a configuração atual, só Model 6, não foi remedida). A Anthropic conclui que a evasão do Model 7 em cenários realistas 'continua baixa'.",
       "fonte": "Anthropic, Alignment Risk Update: December 2026 (10/12/2026), seção 5.4.1",
       "consultado": "21/12/2026"
     },
