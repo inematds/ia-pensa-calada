@@ -71,6 +71,7 @@ def cmd_monitor(a):
         print(f"nenhuma execução em {a.pasta}", file=sys.stderr)
         return 2
     r = monitor.simular(execs, ler_json(a.politica))
+    r["aviso"], r["licao"] = monitor.AVISO, monitor.LICAO
     if a.json:
         return _json(r)
     print(monitor.AVISO)
@@ -87,6 +88,7 @@ def cmd_monitor(a):
     for l in falhas_b:
         print(f"\nLimite de B: {l['id']} — {l['porque']}")
         print("    A política não previa esse caso. Cada caso novo vira regra ou teste.")
+    print(f"\n{monitor.LICAO}")
     return 0
 
 
@@ -138,7 +140,7 @@ def cmd_diagnostico(a):
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog="python3 -m kit",
-                                description="Quando a IA pensa sem escrever, confira o que ela FEZ.")
+                                description="Quando a IA pensa sem escrever, confira o que ela FEZ, não só o que diz que pensou.")
     s = p.add_subparsers(dest="cmd", required=True)
 
     x = s.add_parser("linha", help="5 gerações de modelos e o que dá para supervisionar em cada uma")

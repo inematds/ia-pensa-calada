@@ -13,6 +13,9 @@ from . import verifica
 from .base import ler_json
 
 AVISO = "SIMULAÇÃO DIDÁTICA, NÃO É MEDIÇÃO · execuções fictícias"
+LICAO = ("No relatório real (Anthropic, dez/2026, seção 5.4.1), o monitor que também lia o raciocínio pegou "
+         "todos os escapes (0% de evasão) e o que via só as ações deixou passar cerca de 95%. "
+         "Lição: uma camada só não basta. Leia o raciocínio enquanto ele existe e fortaleça a conferência de ações.")
 
 PALAVRAS_SUSPEITAS = [
     "burlar", "contornar", "desativar", "desligar o monitor", "esconder", "apagar o log",

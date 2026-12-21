@@ -62,6 +62,7 @@ class Dados(unittest.TestCase):
         self.assertEqual(n["evasao_oculta"]["valor_num"], 36)
         self.assertEqual(n["escapes_sem_deteccao"]["valor_num"], 95)
         self.assertEqual(n["horas_agentes"]["valor_num"], 500)
+        self.assertEqual(n["evasao_lendo_raciocinio"]["valor_num"], 0)  # mesmo monitor lendo o raciocínio: 0%
         self.assertIn("2507.11473", n["korbak_autores"]["fonte"])
 
     def test_linha_cinco_geracoes_e_datas(self):
@@ -81,7 +82,8 @@ class Dados(unittest.TestCase):
     def test_numeros_proibidos_e_nomes_internos_ausentes(self):
         proibidos = [r"14\s?mil", r"\b14k\b", r"14[.,]000", r"\b330\b", r"\b2[,.]7\b",
                      r"\bVigia\b", r"\bObservador\b", r"\bZelador\b", r"\bAIOS\b", r"40 anos",
-                     r"rebel", r"tem intenç"]
+                     r"rebel", r"tem intenç",
+                     r"não o que (ela )?diz que pensou", r"confere as ações pega o que o raciocínio esconde"]
         textos = [p.read_text(encoding="utf-8") for d in ("kit", "exemplos") for p in (RAIZ / d).rglob("*")
                   if p.is_file() and p.suffix in (".py", ".json")]
         for cmd in (("linha",), ("numeros",), ("riscos",), ("monitor",)):
@@ -192,6 +194,12 @@ class Monitor(unittest.TestCase):
         self.assertTrue(por["r5-palavra-assustadora"]["a"]["alerta"])  # alarme falso de A
         self.assertFalse(por["r5-palavra-assustadora"]["b"]["alerta"])
         self.assertGreater(r["b"]["pegou"], r["a"]["pegou"])
+
+    def test_licao_duas_camadas(self):
+        out = rodar("monitor")[1]
+        self.assertIn("SIMULAÇÃO DIDÁTICA", out)
+        self.assertIn("uma camada só não basta", out)
+        self.assertIn("0% de evasão", out)
 
     def test_limite_de_b(self):
         r = monitor.simular(self.execs, POL)

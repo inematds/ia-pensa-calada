@@ -20,7 +20,7 @@
     {
       "vantagem": "Resolve problemas difíceis calada",
       "risco": "Supervisão mais difícil",
-      "explica": "O monitor que lê o raciocínio fica sem o que ler.",
+      "explica": "O monitor que lê o raciocínio fica com menos para ler; e o que vê só as ações, sozinho, deixou passar quase tudo no teste de fuga.",
       "fonte": "Anthropic, Alignment Risk Update: December 2026 (10/12/2026), seções 5.1 e 5.4",
       "consultado": "21/12/2026"
     },

@@ -43,7 +43,7 @@
       "nome": "Raciocínio sem verbalizar (latente)",
       "quando": "dez/2026",
       "o_que": "Um modelo interno resolve problemas difíceis sem escrever o que pensou.",
-      "supervisao": "Sobra pouco ou nada para ler. Resta conferir o que ela fez.",
+      "supervisao": "Sobra menos para ler. Leia o que ainda vier escrito e confira com força o que ela fez: as duas camadas.",
       "fonte": "Anthropic, Alignment Risk Update: December 2026 (10/12/2026), seção 5.1",
       "consultado": "21/12/2026"
     }

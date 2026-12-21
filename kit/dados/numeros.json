@@ -47,22 +47,22 @@
     {
       "id": "evasao_cot",
       "grupo": "monitor",
-      "rotulo": "Evasão do monitor, com cadeia de pensamento visível",
+      "rotulo": "Evasão no LinuxArena, com monitores lendo o raciocínio",
       "valor": "de menos de 2% para cerca de 13%",
       "de": "<2%",
       "para": "~13%",
-      "contexto": "Taxa com que o modelo escapou do monitor, mesmo com o raciocínio à vista.",
-      "fonte": "Anthropic, Alignment Risk Update: December 2026 (10/12/2026), seção 5.4",
+      "contexto": "Tarefa paralela nociva concluída sem detecção: menos de 2% nos modelos anteriores, cerca de 13% no Model 7, mesmo com o monitor lendo o raciocínio.",
+      "fonte": "Anthropic, Alignment Risk Update: December 2026 (10/12/2026), seção 5.4.1",
       "consultado": "21/12/2026"
     },
     {
       "id": "evasao_oculta",
       "grupo": "monitor",
-      "rotulo": "Evasão com raciocínio oculto (Sneaky Sandbox Escape)",
+      "rotulo": "Evasão com raciocínio oculto, monitor vendo só as ações (Sneaky Sandbox Escape)",
       "valor": "36%",
       "valor_num": 36,
-      "contexto": "Model 7 com o raciocínio oculto, no teste 'Sneaky Sandbox Escape'.",
-      "fonte": "Anthropic, Alignment Risk Update: December 2026 (10/12/2026), seção 5.4",
+      "contexto": "Model 7 avisado de que o raciocínio não seria lido; o monitor via só as AÇÕES. Foi a maior evasão entre os modelos.",
+      "fonte": "Anthropic, Alignment Risk Update: December 2026 (10/12/2026), seção 5.4.1",
       "consultado": "21/12/2026"
     },
     {
@@ -71,8 +71,18 @@
       "rotulo": "Escapes bem-sucedidos que passaram sem detecção",
       "valor": "cerca de 95%",
       "valor_num": 95,
-      "contexto": "Dos escapes bem-sucedidos nesse teste, quase todos sem o monitor perceber.",
-      "fonte": "Anthropic, Alignment Risk Update: December 2026 (10/12/2026), seção 5.4",
+      "contexto": "Dos escapes bem-sucedidos nesse cenário, quase todos passaram pelo monitor que via só as ações.",
+      "fonte": "Anthropic, Alignment Risk Update: December 2026 (10/12/2026), seção 5.4.1",
+      "consultado": "21/12/2026"
+    },
+    {
+      "id": "evasao_lendo_raciocinio",
+      "grupo": "monitor",
+      "rotulo": "Mesmo teste, com o monitor também lendo o raciocínio",
+      "valor": "0%",
+      "valor_num": 0,
+      "contexto": "Quando o MESMO monitor também lia o raciocínio, a evasão de todos os modelos foi 0%. Ler o raciocínio ainda é a melhor janela; o problema é que ela está fechando.",
+      "fonte": "Anthropic, Alignment Risk Update: December 2026 (10/12/2026), seção 5.4.1",
       "consultado": "21/12/2026"
     },
     {
