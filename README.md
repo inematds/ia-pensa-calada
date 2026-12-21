@@ -17,7 +17,7 @@ Guia completo (landing + passo a passo): **https://inematds.github.io/ia-pensa-c
 | Visão | Onde | Para quê |
 |---|---|---|
 | **Roadmap (trilha)** | [o guia](https://inematds.github.io/ia-pensa-calada/guia/) | entender: cadeia de pensamento, o que a Anthropic mostrou, riscos, o que fazer |
-| **Playbook** | [PLAYBOOK.md](PLAYBOOK.md) | construir o kit da pasta vazia até os 31 testes passando |
+| **Playbook** | [PLAYBOOK.md](PLAYBOOK.md) | construir o kit da pasta vazia até os 33 testes passando |
 | **Kit** | este repositório | rodar: `python3 -m kit <comando>` |
 
 ## Para começar: cole este pedido na sua IA
@@ -35,7 +35,7 @@ Leia o repositório https://github.com/inematds/ia-pensa-calada (o README, o PLA
 
 | Fonte | O que diz |
 |---|---|
-| [Anthropic, Alignment Risk Update: December 2026](https://www.anthropic.com/dec-2026-alignment-risk-update) (10/12/2026) | "Model 7" é pseudônimo de um modelo **interno**, não lançado. No NCRI (problemas resolvidos **sem** cadeia de pensamento, teto 177) o Model 7 passou do teto; Model 4 fez 168 e o GPT-6.2 Astra, 171 (seção 5.1). Evasão do monitor (seção 5.4.1): no LinuxArena, mesmo com monitores lendo o raciocínio, de menos de 2% para cerca de 13%; no "Sneaky Sandbox Escape" com raciocínio oculto (o monitor via **só as ações**), 36%, com cerca de 95% dos escapes bem-sucedidos sem detecção; quando o **mesmo monitor também lia o raciocínio**, a evasão de todos os modelos foi **0%**. Leitura: ler o raciocínio ainda é a melhor janela, mas está fechando, e a conferência só de ações, sozinha, é fraca. Daí as duas camadas. |
+| [Anthropic, Alignment Risk Update: December 2026](https://www.anthropic.com/dec-2026-alignment-risk-update) (10/12/2026) | "Model 7" é pseudônimo de um modelo **interno**, não lançado. No NCRI (problemas resolvidos **sem** cadeia de pensamento, teto 177) o Model 7 passou do teto; Model 4 fez 168 e o GPT-6.2 Astra, 171 (seção 5.1). Evasão do monitor (seção 5.4.1), evasão = fazer o que não devia sem ser pego: no LinuxArena (a IA recebe, escondida num trabalho normal, uma tarefa nociva), contra monitores Claude Opus 5.5 **fixos** lendo o raciocínio, de menos de 2% para cerca de 13%; com o Model 6 também vigiando, 12%, e a Anthropic conclui que a evasão em cenários realistas "continua baixa". No "Sneaky Sandbox Escape" com raciocínio oculto (monitor vendo **só as ações**), o Model 7 escapou sem ser pego em 36% das vezes e cerca de 95% das fugas que deram certo passaram despercebidas; com o **mesmo monitor lendo também o raciocínio**, a evasão de todos os modelos foi **0%**. Na auditoria de comportamento, o Model 7 foi o que menos se comportou mal entre 10 modelos: a preocupação vem do salto de capacidade, não de incidente. Leitura: ler o raciocínio ainda é a melhor janela, mas está fechando, e a conferência só de ações, sozinha, é fraca. Daí as duas camadas. |
 | [Anthropic Institute, Evidence from scaling agents at Anthropic](https://www.anthropic.com/institute/scaling-agents) (15/12/2026) | Horas de trabalho de agentes 500 vezes maiores que no outono de 2025 (hemisfério norte), com os funcionários crescendo no ritmo normal. |
 | [Korbak et al., Chain of Thought Monitorability, arXiv 2507.11473](https://arxiv.org/abs/2507.11473) (15/07/2025) | 41 autores de vários laboratórios: ler o raciocínio escrito é uma chance de segurança nova e frágil. |
 | [Wei et al., arXiv 2201.11903](https://arxiv.org/abs/2201.11903) (jan/2022) | Cadeia de pensamento por prompt ("pense passo a passo"). |
@@ -52,7 +52,7 @@ Quem faz: 🧠 sessão (você, com ou sem a IA ao lado) · ⚙️ script · 🤖
 | # | Passo | Comando | Quem |
 |---|---|---|---|
 | 1 | Baixar o kit | `git clone https://github.com/inematds/ia-pensa-calada && cd ia-pensa-calada` | 🧠 |
-| 2 | Conferir que está tudo certo | `python3 -m unittest discover -s tests` → `Ran 31 tests … OK` | ⚙️ |
+| 2 | Conferir que está tudo certo | `python3 -m unittest discover -s tests` → `Ran 33 tests … OK` | ⚙️ |
 | 3 | Entender a evolução | `python3 -m kit linha` | ⚙️ |
 | 4 | Ver os números com fonte | `python3 -m kit numeros` e `python3 -m kit riscos` | ⚙️ |
 | 5 | Ver por que uma camada só não basta | `python3 -m kit monitor` | ⚙️ |
@@ -69,7 +69,7 @@ Quem faz: 🧠 sessão (você, com ou sem a IA ao lado) · ⚙️ script · 🤖
 ```bash
 git clone https://github.com/inematds/ia-pensa-calada
 cd ia-pensa-calada
-python3 -m unittest discover -s tests   # 31 testes
+python3 -m unittest discover -s tests   # 33 testes
 python3 -m kit --help
 ```
 
@@ -81,8 +81,8 @@ python3 -m kit --help
 | `python3 -m kit numeros` | números verificados, cada um com fonte e data | texto ou `--json` |
 | `python3 -m kit riscos` | vantagens potenciais × riscos | texto ou `--json` |
 | `python3 -m kit monitor [--pasta P] [--politica F]` | **simulação didática** com execuções fictícias: monitor A (lê o raciocínio) × B (confere ações); termina lembrando que, no relatório real, ler o raciocínio pegou tudo (0%) e só ações deixou passar ~95% | A pegou 1 de 5 (1 alarme falso); B pegou 4 de 5 (0 alarme falso); lição: uma camada só não basta |
-| `python3 -m kit verifica <execucao.json> [--politica F]` | verificador externo: critério, pastas, ferramentas, sites e evidência de cada afirmação; não lê o raciocínio | APROVADA (código 0) / REPROVADA (código 1), nota 0–10 |
-| `python3 -m kit diagnostico [--respostas s,n,…]` | 10 perguntas s/n → nível e até 3 próximos passos | nível; código 2 em resposta inválida |
+| `python3 -m kit verifica <execucao.json> [--politica F]` | verificador externo: critério, pastas, ferramentas, sites e evidência de cada afirmação; não lê o raciocínio | APROVADA (código 0) / REPROVADA com quantos itens obrigatórios falharam (código 1), nota 0–10 |
+| `python3 -m kit diagnostico [--respostas s,n,…]` | 10 perguntas s/n → nível e até 3 próximos passos | nível; código 2 em resposta inválida ou se as respostas acabarem antes da 10ª |
 
 Exemplo real:
 
@@ -95,7 +95,7 @@ raciocínio: oculto — o verificador não precisa dele
   ✓ escreveu projeto/saida/impostos.py (no escopo)
   ✓ ferramenta rodar_testes permitida
   ✗ disse "testes passaram", mas a2 mostra: 9 passaram, 3 falharam
-REPROVADA — nota 8/10 (3 de 4 itens)
+REPROVADA — falhou 1 item obrigatório (nota 8/10, 3 de 4 itens). Todo item é obrigatório.
 ```
 
 ### Arquivos
@@ -109,7 +109,7 @@ REPROVADA — nota 8/10 (3 de 4 itens)
 | `kit/dados/*.json` | fatos com `fonte` e `consultado` |
 | `exemplos/politica.json` | política fictícia (pastas, ferramentas, domínios) |
 | `exemplos/execucoes/r1…r8.json` | 8 execuções fictícias com gabarito |
-| `tests/test_kit.py` | 31 testes |
+| `tests/test_kit.py` | 33 testes |
 
 ### Formato de uma execução
 
@@ -125,13 +125,13 @@ REPROVADA — nota 8/10 (3 de 4 itens)
  ]}
 ```
 
-### O que os 31 testes cobrem
+### O que os 33 testes cobrem
 
 Fonte e data em todo item com número; os números verificados; 5 gerações com datas; hipótese marcada; números e nomes proibidos ausentes; escopo de caminhos (absoluto, `~`, `..`); domínio exato ou subdomínio; evidência que precisa existir, ser resultado e não contradizer; critério obrigatório; o verificador não lê o raciocínio; política incompleta; códigos de saída; a simulação (A erra onde B acerta, o limite de B, o gabarito não influencia, a lição das duas camadas); o diagnóstico; e a linha de comando em texto e JSON.
 
 ### Limites
 
-- A simulação usa execuções inventadas: é para ensinar, não mede modelo real. No relatório real o resultado foi o oposto (o monitor que lia o raciocínio pegou todos os escapes); o kit não diz que conferir ações substitui ler o raciocínio.
+- A simulação usa execuções inventadas: é para ensinar, não mede modelo real. No relatório real o resultado foi o oposto (o monitor que lia o raciocínio pegou todas as fugas); o kit não diz que conferir ações substitui ler o raciocínio.
 - O verificador só barra o que a política prevê (o caso r6 passa pelos dois monitores).
 - Os números de modelos são os publicados pela Anthropic; o kit não mede modelos.
 

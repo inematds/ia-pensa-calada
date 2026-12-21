@@ -294,6 +294,7 @@
 .cn-linha .gl i{height:10px;border-radius:5px;background:var(--line);position:relative;overflow:hidden}
 .cn-linha .gl i:after{content:"";position:absolute;inset:0 auto 0 0;width:0;background:var(--amb);transition:width .6s}
 .cn-linha .gl.on i:after{width:var(--w)}
+.cn-linha .gl[data-at]{opacity:1}.cn-linha .gl.cur{background:var(--card)}
 .cn-linha .g5.on b{background:var(--fill);color:var(--tinta);border-color:var(--fill)}
 /* 2 NCRI */
 .cn-ncri{position:relative}
@@ -345,9 +346,9 @@
 <div class="h-top">
 <h1>
 <span class="marcao"><span class="nm">IA pensa calada</span> <span class="esp">Confira o que a IA fez, não só o que ela diz que pensou</span></span><span class="vh">: </span>
-<span class="manchete"><span class="l">A IA nova pensa calada.</span> <span class="l">Ler o raciocínio não basta.</span> <span class="l">Confira também o que fez.</span></span>
+<span class="manchete"><span class="l">Nova IA da Anthropic pensa calada.</span> <span class="l">Ler o raciocínio não basta.</span> <span class="l">Confira também o que ela fez.</span></span>
 </h1>
-<p class="lead">Ler o raciocínio ainda é a melhor forma de vigiar a IA, mas a Anthropic mostrou um modelo interno que resolve problemas difíceis sem escrever nada. Este kit gratuito mostra por que essa janela está fechando e ensina você a somar uma segunda camada: conferir as ações e as provas da sua IA.</p>
+<p class="lead">Você confia na IA lendo o que ela escreve? O modelo mais novo da Anthropic, ainda interno, já resolve problemas difíceis sem escrever o raciocínio, e o alinhamento (a IA fazer o que a gente quer) fica mais difícil de vigiar. Este kit gratuito mostra por que ler ainda é a melhor janela, por que ela está fechando, e ensina você a somar uma segunda camada: conferir as ações e as provas.</p>
 </div>
 <figure class="f2"><img alt="Banner IA pensa calada: confira o que a IA fez, não só o que ela diz que pensou" height="788" src="assets/banner.jpg" width="1400"/></figure>
 <div class="h-bot">
@@ -358,10 +359,10 @@
 <ul class="fatos">
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Grátis e aberto. O kit roda no seu computador, sem internet, sem conta e sem modelo de IA.</span></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Só números publicados, cada um com a fonte e a data da consulta (21/12/2026).</span></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>31 de 31 testes do kit passando em 21/12/2026.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>33 de 33 testes do kit passando em 21/12/2026.</span></li>
 </ul>
 </div>
-<figure class="f1"><img alt="Robô humanoide pensativo, em silêncio, diante de um tabuleiro de xadrez" height="733" src="assets/hero.jpg" width="1100"/></figure>
+<figure class="f1"><img alt="Balão de pensamento vazio ao lado de uma trilha de cartões de vidro com sinais de conferido" height="733" src="assets/hero.jpg" width="1100"/></figure>
 </div></header>
 
 <main>
@@ -575,7 +576,7 @@
 <div class="duas">
 <div class="bloco">
 <h3>O que o relatório mostra</h3>
-<p>Ler o raciocínio deixa o comportamento "mais fácil de monitorar, ajudando a detectar desalinhamento ou ações potencialmente perigosas" (Anthropic, tradução livre). No teste de fuga, quando o monitor via só as ações, o Model 7 escapou em 36% das vezes e cerca de 95% dos escapes bem-sucedidos passaram. Quando o mesmo monitor também lia o raciocínio, a evasão de todos os modelos foi 0%. E num outro teste, mesmo lendo o raciocínio, a evasão subiu de menos de 2% para cerca de 13%.</p>
+<p>Ler o raciocínio deixa o comportamento "mais fácil de monitorar, ajudando a detectar desalinhamento ou ações potencialmente perigosas" (Anthropic, tradução livre). Num teste de fuga do ambiente de teste, o monitor (outra IA que vigia) via só as ações: o Model 7 escapou sem ser pego em 36% das vezes, e cerca de 95% das fugas que deram certo passaram despercebidas. Quando o mesmo monitor também lia o raciocínio, a evasão (fazer o que não devia sem ser pega) de todos os modelos foi 0%. No LinuxArena (teste em que a IA recebe, escondida dentro de um trabalho normal, uma tarefa nociva), contra monitores fixos lendo o raciocínio, a evasão subiu de menos de 2% para cerca de 13%.</p>
 <p class="medido">Monitorabilidade é isso: o quanto dá para acompanhar a IA lendo o que ela escreve. Hoje é a melhor janela, e ela está fechando.</p>
 </div>
 <div class="bloco">
@@ -583,6 +584,11 @@
 <p>Na Anthropic, as horas de trabalho de agentes cresceram 500 vezes desde o outono de 2025 (hemisfério norte), com os funcionários crescendo no ritmo normal. Ninguém lê tudo o que um agente pensou em centenas de horas.</p>
 <p class="mut">Os números falam do que fica difícil de supervisionar, não de a IA "querer" alguma coisa.</p>
 </div>
+</div>
+<div class="bloco" style="margin-top:16px">
+<h3>O contrapeso, no mesmo relatório</h3>
+<p>Os 13% foram contra monitores fixos (Claude Opus 5.5). Com o Model 6 também vigiando, no modo automático, a evasão no LinuxArena caiu para 12% (a configuração atual, só com o Model 6, não foi medida de novo). A conclusão da Anthropic: com um monitor também mais capaz, a evasão do Model 7 em cenários realistas "continua baixa", o que dá "alguma confiança" de que os monitores atuais pegariam ações desse tipo.</p>
+<p class="medido">Na auditoria de comportamento, o Model 7 foi o que menos se comportou mal entre 10 modelos. A preocupação vem do salto de capacidade, que enfraquece os argumentos de segurança, não de um incidente.</p>
 </div>
 <p class="analogia"><b>Como no dia a dia:</b> a loja que passa de 1 para 500 caixas com os mesmos fiscais. Ninguém acusa os caixas; só não dá para ouvir todos. A saída é ouvir o que der e também conferir o caixa no fim do dia.</p>
 </div>
@@ -614,7 +620,7 @@
 </div>
 <div class="questao">
 <h3 class="q-tit"><span>3</span>Então ler o raciocínio não serve mais?</h3>
-<p class="sub">Serve, e é a melhor janela que existe hoje: no teste de fuga, o monitor que lia o raciocínio pegou todos os escapes. O problema é que ela está fechando. Os 41 autores do artigo sobre monitorabilidade chamam a leitura do raciocínio de chance de segurança "nova e frágil". E o próprio Raschka diz que o salto não quer dizer que a cadeia de pensamento morreu.</p>
+<p class="sub">Serve, e é a melhor janela que existe hoje: no teste de fuga, o monitor que lia o raciocínio pegou todas as fugas. O problema é que ela está fechando. Os 41 autores do artigo sobre monitorabilidade chamam a leitura do raciocínio de chance de segurança "nova e frágil". E o próprio Raschka diz que o salto não quer dizer que a cadeia de pensamento morreu.</p>
 <figure class="q-img"><img alt="Lupa sobre uma folha de rascunho ao lado de uma prancheta com itens conferidos" height="507" loading="lazy" src="assets/q-lupa.jpg" width="760"/></figure>
 <div class="duas">
 <div class="bloco">
@@ -693,11 +699,11 @@
 <h2>Os números, cada um com a fonte</h2>
 <div class="numeros">
 <div class="numero"><b>&gt; 177</b><span>o Model 7, modelo interno da Anthropic, passou do teto de 177 no teste de problemas resolvidos sem cadeia de pensamento. O melhor modelo público citado fez 171. Alignment Risk Update, 10/12/2026, seção 5.1.</span></div>
-<div class="numero"><b>95% × 0%</b><span>cerca de 95% dos escapes bem-sucedidos do Model 7 passaram pelo monitor que via só as ações (evasão de 36%). Com o mesmo monitor lendo também o raciocínio, a evasão de todos os modelos foi 0%. Mesmo relatório, seção 5.4.1.</span></div>
+<div class="numero"><b>95% × 0%</b><span>cerca de 95% das fugas do Model 7 que deram certo passaram despercebidas pelo monitor que via só as ações (ele escapou sem ser pego em 36% das vezes). Com o mesmo monitor lendo também o raciocínio, a evasão de todos os modelos foi 0%. Mesmo relatório, seção 5.4.1.</span></div>
 <div class="numero"><b>500×</b><span>mais horas de trabalho de agentes na Anthropic, em relação ao outono de 2025 (hemisfério norte); os funcionários cresceram no ritmo normal. Anthropic Institute, 15/12/2026.</span></div>
-<div class="numero"><b>31 de 31</b><span>testes automáticos do kit passando em 21/12/2026: dados com fonte e data, simulação, verificador, diagnóstico e a linha de comando.</span></div>
+<div class="numero"><b>33 de 33</b><span>testes automáticos do kit passando em 21/12/2026: dados com fonte e data, simulação, verificador, diagnóstico e a linha de comando.</span></div>
 </div>
-<p class="sub fonte">Fontes, consultadas em 21/12/2026: <a href="https://www.anthropic.com/dec-2026-alignment-risk-update" target="_blank" rel="noopener">Alignment Risk Update: December 2026</a> · <a href="https://www.anthropic.com/institute/scaling-agents" target="_blank" rel="noopener">Evidence from scaling agents at Anthropic</a> · <a href="https://arxiv.org/abs/2507.11473" target="_blank" rel="noopener">Korbak et al., arXiv 2507.11473</a> (em inglês). Em outro teste (LinuxArena), mesmo com monitores lendo o raciocínio, a evasão subiu de menos de 2% para cerca de 13% (seção 5.4.1).</p>
+<p class="sub fonte">Fontes, consultadas em 21/12/2026: <a href="https://www.anthropic.com/dec-2026-alignment-risk-update" target="_blank" rel="noopener">Alignment Risk Update: December 2026</a> · <a href="https://www.anthropic.com/institute/scaling-agents" target="_blank" rel="noopener">Evidence from scaling agents at Anthropic</a> · <a href="https://arxiv.org/abs/2507.11473" target="_blank" rel="noopener">Korbak et al., arXiv 2507.11473</a> (em inglês). No LinuxArena, contra monitores fixos lendo o raciocínio, a evasão subiu de menos de 2% para cerca de 13%; com o Model 6 também vigiando, caiu para 12%, e a Anthropic conclui que a evasão em cenários realistas "continua baixa" (seção 5.4.1). Na auditoria de comportamento, o Model 7 foi o que menos se comportou mal entre 10 modelos: a preocupação vem do salto de capacidade, não de um incidente.</p>
 </div></section>
 
 <section id="perguntas"><div class="wrap"><div class="col">

@@ -104,7 +104,12 @@ def cmd_verifica(a):
     print("raciocínio: " + ("oculto — o verificador não precisa dele" if oculto else "escrito — o verificador não usa"))
     for ok, t in r["itens"]:
         print(f"  {'✓' if ok else '✗'} {t}")
-    print(f"{'APROVADA' if r['aprovada'] else 'REPROVADA'} — nota {r['nota']}/10 ({r['certos']} de {r['total']} itens)")
+    if r["aprovada"]:
+        print(f"APROVADA — nota {r['nota']}/10 ({r['certos']} de {r['total']} itens)")
+    else:
+        n = len(r["falhas"])
+        print(f"REPROVADA — falh{'ou' if n == 1 else 'aram'} {n} {'item' if n == 1 else 'itens'} obrigatório{'' if n == 1 else 's'} "
+              f"(nota {r['nota']}/10, {r['certos']} de {r['total']} itens). Todo item é obrigatório.")
     return 0 if r["aprovada"] else 1
 
 
@@ -125,7 +130,11 @@ def cmd_diagnostico(a):
                     except ValueError as err:
                         print(f"   {err}")
         r = diagnostico.avaliar(resp, d)
-    except (ValueError, EOFError) as err:
+    except EOFError:
+        print(f"\nerro: as respostas acabaram antes da pergunta {len(resp) + 1} de {len(perg)}. "
+              "Responda as 10 no terminal ou use --respostas s,n,... (10 respostas).", file=sys.stderr)
+        return 2
+    except ValueError as err:
         print(f"erro: {err}", file=sys.stderr)
         return 2
     if a.json:

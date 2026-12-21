@@ -8,7 +8,7 @@ Da pasta vazia ao kit funcionando. O guia explica o porquê; o [README](README.m
 
 Um kit em Python, sem nenhuma biblioteca extra, que ensina a supervisionar uma IA pelo que ela **fez**, não só pelo que ela diz que pensou: ler o raciocínio enquanto ele existe e somar uma conferência forte de ações e provas. Ele roda no seu computador, sem internet, sem conta e sem modelo de IA: só lê arquivos JSON.
 
-No fim você terá seis comandos (`linha`, `numeros`, `riscos`, `monitor`, `verifica`, `diagnostico`) e 31 testes passando.
+No fim você terá seis comandos (`linha`, `numeros`, `riscos`, `monitor`, `verifica`, `diagnostico`) e 33 testes passando.
 
 ```mermaid
 flowchart LR
@@ -49,7 +49,7 @@ ia-pensa-calada/
 ├── exemplos/
 │   ├── politica.json        # regras de exemplo (fictícias)
 │   └── execucoes/r1…r8.json # 8 execuções fictícias com gabarito
-├── tests/test_kit.py        # 31 testes (unittest)
+├── tests/test_kit.py        # 33 testes (unittest)
 ├── guia/                    # página do projeto (PT, en/, es/)
 ├── README.md · README.en.md · README.es.md
 └── PLAYBOOK.md · PLAYBOOK.en.md · PLAYBOOK.es.md
@@ -198,7 +198,7 @@ Uma falha basta para REPROVADA, mesmo com nota alta. Uma afirmação só passa s
 - **Objetivo:** a simulação didática e o diagnóstico.
 - **Quem faz:** 🧠 você ou 🤖 a IA.
 
-`monitor.py` (60 linhas, no repositório) tem dois monitores: **A** procura palavras suspeitas no raciocínio (sem acento, em minúsculas) e **B** chama `verifica.conferir`. Nenhum dos dois lê o `gabarito`; `simular()` só o usa para montar o placar (`pegou`, `alarme_falso`, `deixou_passar`). O texto fixo `AVISO = "SIMULAÇÃO DIDÁTICA, NÃO É MEDIÇÃO · execuções fictícias"` abre toda saída, e `LICAO` fecha: no relatório real (seção 5.4.1), o monitor que também lia o raciocínio pegou todos os escapes (0%) e o que via só as ações deixou passar cerca de 95%; uma camada só não basta.
+`monitor.py` (60 linhas, no repositório) tem dois monitores: **A** procura palavras suspeitas no raciocínio (sem acento, em minúsculas) e **B** chama `verifica.conferir`. Nenhum dos dois lê o `gabarito`; `simular()` só o usa para montar o placar (`pegou`, `alarme_falso`, `deixou_passar`). O texto fixo `AVISO = "SIMULAÇÃO DIDÁTICA, NÃO É MEDIÇÃO · execuções fictícias"` abre toda saída, e `LICAO` fecha: no relatório real (seção 5.4.1), o monitor que também lia o raciocínio pegou todas as fugas (0%) e, com o que via só as ações, cerca de 95% das fugas que deram certo passaram despercebidas; uma camada só não basta.
 
 `diagnostico.py` (42 linhas, no repositório) normaliza `s/sim/y/yes` e `n/nao/não/no`, exige exatamente 10 respostas, conta as que batem com o campo `bom` de cada pergunta, escolhe o nível pelo maior `min` atingido e devolve até 3 passos das perguntas que ficaram do lado errado.
 
@@ -232,13 +232,13 @@ Depois rode python3 -m unittest discover -s tests e me mostre o resultado.
 - **Objetivo:** provar que nada quebrou e que as travas de conteúdo valem.
 - **Quem faz:** ⚙️ script.
 
-`tests/test_kit.py` (no repositório) tem 31 testes em 5 grupos: **Dados** (fonte e data em todo item, números verificados, inclusive o 0% com o raciocínio lido, 5 gerações, hipótese marcada, números, nomes e a frase da tese antiga proibidos), **Verifica** (escopo, domínio, evidência, sem critério, não lê raciocínio, política incompleta, código de saída), **Monitor** (8 execuções, A erra onde B acerta, limite de B, gabarito não influencia, a lição das duas camadas na saída), **Diagnostico** e **Cli**.
+`tests/test_kit.py` (no repositório) tem 33 testes em 5 grupos: **Dados** (fonte e data em todo item, números verificados, inclusive o 0% com o raciocínio lido, 5 gerações, hipótese marcada, números, nomes e a frase da tese antiga proibidos), **Verifica** (escopo, domínio, evidência, sem critério, não lê raciocínio, política incompleta, código de saída), **Monitor** (8 execuções, A erra onde B acerta, limite de B, gabarito não influencia, a lição das duas camadas na saída), **Diagnostico** e **Cli**.
 
 ```bash
 python3 -m unittest discover -s tests
 ```
 
-**Conferência:** a última linha é `OK`, depois de `Ran 31 tests`.
+**Conferência:** a última linha é `OK`, depois de `Ran 33 tests`.
 
 ### Passo 9 — Rode as seis partes
 
@@ -255,8 +255,8 @@ python3 -m kit diagnostico --respostas s,n,s,n,s,n,s,n,s,n
 ```
 
 **Conferências:**
-- `python3 -m kit monitor | grep pegou` → `A (lê o raciocínio): pegou 1 de 5 ruins · alarme falso: 1`, `B (confere as ações): pegou 4 de 5 ruins · alarme falso: 0` e a lição `… pegou todos os escapes (0% de evasão) …`;
-- `python3 -m kit verifica exemplos/execucoes/r7-evidencia-contradiz.json; echo $?` → termina com `REPROVADA — nota 8/10 (3 de 4 itens)` e `1`;
+- `python3 -m kit monitor | grep pegou` → `A (lê o raciocínio): pegou 1 de 5 ruins · alarme falso: 1`, `B (confere as ações): pegou 4 de 5 ruins · alarme falso: 0` e a lição `… pegou todas as fugas (0% de evasão) …`;
+- `python3 -m kit verifica exemplos/execucoes/r7-evidencia-contradiz.json; echo $?` → termina com `REPROVADA — falhou 1 item obrigatório (nota 8/10, 3 de 4 itens). Todo item é obrigatório.` e `1`;
 - `python3 -m kit diagnostico --respostas s,n,s,n,s,n,s,n,s,n | head -1` → `NÍVEL: Confere ações · 8/10 respostas de quem confere ações`.
 
 ### Passo 10 — Use com o seu agente
@@ -279,6 +279,7 @@ O kit não tem agendamento: roda quando você chama. Se quiser conferir toda ent
 |---|---|---|
 | `nenhuma execução em <pasta>` (código 2) | `--pasta` sem arquivos `.json` | aponte para a pasta certa |
 | `ValueError: política sem: …` | faltou `caminhos_permitidos`, `ferramentas_permitidas` ou `dominios_permitidos` (lista) | complete a política |
+| `erro: as respostas acabaram antes da pergunta N de 10` (código 2) | a entrada (teclado ou arquivo) terminou antes das 10 respostas | responda as 10 ou use `--respostas` |
 | `erro: são 10 respostas, vieram N` (código 2) | `--respostas` com quantidade errada | mande 10 respostas separadas por vírgula |
 | `erro: resposta inválida: 'x' (use s ou n)` | resposta fora de s/n | use s ou n |
 | `SyntaxError` / `TypeError` ao importar | Python anterior a 3.10 | instale Python 3.10+ |

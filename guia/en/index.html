@@ -294,6 +294,7 @@
 .cn-linha .gl i{height:10px;border-radius:5px;background:var(--line);position:relative;overflow:hidden}
 .cn-linha .gl i:after{content:"";position:absolute;inset:0 auto 0 0;width:0;background:var(--amb);transition:width .6s}
 .cn-linha .gl.on i:after{width:var(--w)}
+.cn-linha .gl[data-at]{opacity:1}.cn-linha .gl.cur{background:var(--card)}
 .cn-linha .g5.on b{background:var(--fill);color:var(--tinta);border-color:var(--fill)}
 /* 2 NCRI */
 .cn-ncri{position:relative}
@@ -345,9 +346,9 @@
 <div class="h-top">
 <h1>
 <span class="marcao"><span class="nm">AI Thinks Silently</span> <span class="esp">Check what AI did, not just what it says it thought</span></span><span class="vh">: </span>
-<span class="manchete"><span class="l">New AI thinks silently.</span> <span class="l">Reading isn't enough.</span> <span class="l">Check its actions too.</span></span>
+<span class="manchete"><span class="l">New Anthropic AI thinks silently.</span> <span class="l">Reading isn’t enough.</span> <span class="l">Check what it did, too.</span></span>
 </h1>
-<p class="lead">Reading the AI's reasoning is still the best way to keep an eye on it. But Anthropic showed an internal model that solves hard problems without writing anything. This free kit shows why that window is closing and teaches you to add a second layer of oversight by checking your AI's actions and evidence.</p>
+<p class="lead">Do you trust the AI based on what it writes? Anthropic’s newest model is still for internal use. It can already solve hard problems without writing out its reasoning. That makes it harder to tell if it’s doing what we want. That’s what we mean by alignment. This free kit explains why reading the AI’s reasoning still gives you the clearest view and why that view is getting narrower. It also shows you how to check what the AI did and look at the evidence.</p>
 </div>
 <figure class="f2"><img alt="AI Thinks Silently banner: check what AI did, not just what it says it thought" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
 <div class="h-bot">
@@ -357,11 +358,11 @@
 </div>
 <ul class="fatos">
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free and open. The kit runs on your computer without internet access, an account, or an AI model.</span></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Every figure comes from a published source, with the source and the date it was checked (December 21, 2026).</span></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>31 out of 31 kit tests passed on December 21, 2026.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Every figure comes from a published source. We list each source and the date we checked it (December 21, 2026).</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>33 out of 33 kit tests passed on December 21, 2026.</span></li>
 </ul>
 </div>
-<figure class="f1"><img alt="A humanoid robot quietly pondering a chessboard" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+<figure class="f1"><img alt="An empty thought bubble next to a trail of glass cards with check marks" height="733" src="../assets/hero.jpg" width="1100"/></figure>
 </div></header>
 
 <main>
@@ -384,6 +385,8 @@
 
 <p class="analogia"><b>Like in everyday life:</b> A teacher asks a student to show their work. When the student writes out the steps, the teacher can see where they went wrong. If the student does the math in their head and writes down only the answer, the teacher has to check it another way.</p>
 </div></div></section>
+
+
 
 
 
@@ -410,6 +413,8 @@
 
 
 
+
+
 <section id="base"><div class="wrap">
 <p class="kicker">Sources</p>
 <h2>What Anthropic and researchers published</h2>
@@ -421,6 +426,8 @@
 <div class="bloco"><p class="fnt">Sebastian Raschka · hypothesis</p><h3>Looped transformer</h3><p>He thinks the jump came from a looped transformer, in which the model repeats calculations internally before answering. Anthropic has yet to confirm his hypothesis. He says chain of thought may still have a role.</p><p><a href="https://sebastianraschka.com/blog/2026/gpt-competition-math-without-chain-of-thought.html" target="_blank" rel="noopener">sebastianraschka.com</a></p></div>
 </div>
 </div></section>
+
+
 
 
 
@@ -457,6 +464,8 @@
 </article>
 </div>
 </div></section>
+
+
 
 
 
@@ -578,38 +587,45 @@
 
 
 
+
+
 <section id="importantes"><div class="wrap">
 <p class="kicker">Important questions</p>
 <h2>Three questions before you change how you supervise AI</h2>
 <div class="questao">
-<h3 class="q-tit"><span>1</span>Why does everyone care about alignment?</h3>
-<p class="sub">Alignment means getting AI to do what people want while avoiding dangerous shortcuts. So far, one safeguard has been to read the AI’s written reasoning. That safeguard is getting weaker just as agents are working longer on their own.</p>
-<figure class="q-img"><img alt="Empty office with monitors running on their own and an empty chair" height="507" loading="lazy" src="../assets/q-agentes.jpg" width="760"/></figure>
+<h3 class="q-tit"><span>1</span>Why does everyone worry about alignment?</h3>
+<p class="sub">Alignment means getting the AI to do what people want without taking dangerous shortcuts. One safeguard has been reading the AI’s written reasoning. That safeguard is getting weaker just as agents are spending more hours working on their own.</p>
+<figure class="q-img"><img alt="Empty office with computer monitors running on their own and an empty chair" height="507" loading="lazy" src="../assets/q-agentes.jpg" width="760"/></figure>
 <div class="duas">
 <div class="bloco">
 <h3>What the report shows</h3>
-<p>Reading the reasoning makes behavior easier to monitor and helps spot misalignment or potentially dangerous actions (paraphrased from Anthropic). In the escape test, when the monitor could see only the actions, Model 7 escaped 36% of the time. About 95% of successful escapes went undetected. When the same monitor could also read the reasoning, the evasion rate was 0% for every model. In another test, the evasion rate rose from under 2% to about 13% even when the monitor could read the reasoning.</p>
-<p class="medido">Monitorability is how well you can track what the AI is doing by reading what it writes. That’s the clearest view we have today, and it’s fading.</p>
+<p>Reading the reasoning makes behavior “easier to monitor, helping detect misalignment or potentially dangerous actions” (paraphrased from Anthropic). In a test of whether the AI could escape its test environment, the monitor (another AI watching it) could only see its actions. Model 7 escaped without getting caught 36% of the time, and about 95% of successful escapes went undetected. When the same monitor could also read the reasoning, evasion (getting away with something the AI wasn’t supposed to do) was 0% across all models. In LinuxArena, where a harmful task is hidden inside a routine assignment, evasion rose from less than 2% to about 13% against fixed monitors that read the reasoning.</p>
+<p class="medido">Monitorability is how well you can keep tabs on the AI by reading what it writes. Right now, that’s the best window we have into what the AI is doing, and it’s closing.</p>
 </div>
 <div class="bloco">
 <h3>More work, fewer eyes</h3>
-<p>At Anthropic, agents now work 500 times as many hours as they did in fall 2025 in the Northern Hemisphere. The number of employees has continued to grow at its usual pace. Nobody can read everything an agent thought through over hundreds of hours.</p>
-<p class="mut">The numbers show which parts of the AI’s work are hard to supervise. Its intentions are a separate question.</p>
+<p>At Anthropic, agents have logged 500 times as many work hours as they did in the fall of 2025 (Northern Hemisphere), while staff numbers have grown at their usual pace. Nobody reads through everything an agent thought about over hundreds of hours.</p>
+<p class="mut">The numbers show where supervision gets harder, regardless of what the AI might appear to “want.”</p>
 </div>
 </div>
-<p class="analogia"><b>Like in everyday life:</b> imagine a store that goes from 1 to 500 cashiers with the same number of supervisors. The cashiers are doing their jobs, and the supervisors can only listen to so many at once. They listen where they can and check the registers at the end of the day.</p>
+<div class="bloco" style="margin-top:16px">
+<h3>What else the report found</h3>
+<p>The 13% rate was against fixed monitors (Claude Opus 5.5). With Model 6 also monitoring in automatic mode, evasion in LinuxArena dropped to 12% (the report gives no new measurement for the current setup, which uses Model 6 alone). Anthropic concluded that with a more capable monitor, Model 7’s evasion rate in realistic scenarios “remains low.” That gives “some confidence” that current monitors would catch actions like these.</p>
+<p class="medido">In the behavior audit, Model 7 misbehaved the least out of 10 models. The concern is that the jump in capability weakens the case for safety. It arose without a specific incident.</p>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> imagine a store going from 1 cashier to 500 with the same number of supervisors. The supervisors can only listen to so many cashiers at once. They listen where they can and check the registers at the end of the day.</p>
 </div>
 <div class="questao">
-<h3 class="q-tit"><span>2</span>Is silent reasoning all risk?</h3>
-<p class="sub">The kit shows possible benefits alongside the risks. Those benefits are still unmeasured.</p>
+<h3 class="q-tit"><span>2</span>Is there an upside to thinking silently?</h3>
+<p class="sub">Yes. The kit shows the potential benefits alongside the risks. It provides no measurements of those benefits.</p>
 <figure class="q-img"><img alt="Glass balance scale with a stopwatch on one side and a black box on the other" height="507" loading="lazy" src="../assets/q-balanca.jpg" width="760"/></figure>
 <div class="duas">
 <div class="bloco">
-<h3>What could improve</h3>
+<h3>What you could gain</h3>
 <ul class="lista sim">
-<li><div><strong>Faster responses</strong></div></li>
-<li><div><strong>Fewer tokens, lower cost</strong><span>A token is a chunk of text used to calculate what you pay.</span></div></li>
-<li><div><strong>Hard problems solved without showing the reasoning</strong></div></li>
+<li><div><strong>Faster answers</strong></div></li>
+<li><div><strong>Fewer tokens, lower costs</strong><span>A token is a chunk of text the AI counts for billing.</span></div></li>
+<li><div><strong>Hard problems solved without written reasoning</strong></div></li>
 <li><div><strong>More hours of work from agents</strong></div></li>
 </ul>
 </div>
@@ -619,29 +635,29 @@
 <li><div><strong>Less transparency</strong></div></li>
 <li><div><strong>Harder to audit</strong></div></li>
 <li><div><strong>Harder to supervise</strong></div></li>
-<li><div><strong>Fewer people watching per hour of agent work</strong></div></li>
+<li><div><strong>Fewer eyes per hour of work</strong></div></li>
 </ul>
 </div>
 </div>
-<p class="analogia"><b>Like in everyday life:</b> an experienced driver shifts gears without thinking about each one. The driver is quicker, and the instructor no longer hears “I’m going to brake now.” To see how well the driver does, the instructor watches the whole drive.</p>
+<p class="analogia"><b>Like in everyday life:</b> an experienced driver shifts gears without thinking through each move. The driver is faster, but the instructor no longer hears “I’m going to brake now.” To see how well the driver does, the instructor watches the drive.</p>
 </div>
 <div class="questao">
-<h3 class="q-tit"><span>3</span>Is reading the reasoning still useful?</h3>
-<p class="sub">Yes. It’s still the clearest view we have. In the escape test, the monitor that read the reasoning caught every escape. That view is fading. The 41 authors of the paper on monitorability describe reading the reasoning as a new and fragile opportunity to improve safety. Raschka says chain of thought still matters after this jump.</p>
-<figure class="q-img"><img alt="Magnifying glass over a sheet of rough notes next to a clipboard with items checked off" height="507" loading="lazy" src="../assets/q-lupa.jpg" width="760"/></figure>
+<h3 class="q-tit"><span>3</span>Is reading the AI’s reasoning still useful?</h3>
+<p class="sub">Yes. It’s still the best window we have. In the escape test, the monitor that read the reasoning caught every escape. The problem is that this window is closing. The 41 authors of the paper on monitorability call reading the reasoning a “new and fragile” opportunity to improve safety. Raschka himself says chain of thought can still play a role after this jump in capability.</p>
+<figure class="q-img"><img alt="Magnifying glass over a sheet of scratch paper next to a clipboard with checked-off items" height="507" loading="lazy" src="../assets/q-lupa.jpg" width="760"/></figure>
 <div class="duas">
 <div class="bloco">
 <h3>Reading the reasoning still helps</h3>
-<p>Written reasoning can flag a problem early. In the simulation, the monitor that read the reasoning spotted suspicious reasoning.</p>
-<p class="medido">It also raised a false alarm over a correct result because of a single alarming word.</p>
+<p>Written reasoning can give you an early warning when something’s wrong. In the simulation, the monitor that read the reasoning spotted suspicious reasoning.</p>
+<p class="medido">It also raised a false alarm over a single alarming word in work the AI had done correctly.</p>
 </div>
 <div class="bloco">
-<h3>Checks on actions need to get stronger</h3>
-<p>In the report, the monitor that saw only the actions missed almost everything. That’s why the second layer needs clear criteria set in advance, an independent verifier, and proof each time the AI says “I did it.” The log records actions and proof whether or not the AI writes out its reasoning.</p>
-<p class="mut">Every rule can miss something. A case that slips through helps shape the next rule.</p>
+<h3>Action checks need to get stronger</h3>
+<p>In the report, the monitor that could only see actions missed almost everything. That’s why the second layer needs written criteria set in advance, an independent reviewer, and evidence for every claim that work was done. The log holds the actions and evidence whether or not the AI writes out its reasoning.</p>
+<p class="mut">Every rule has gaps. When something slips through, use it to write the next rule.</p>
 </div>
 </div>
-<p class="analogia"><b>Like in everyday life:</b> a doctor listens to the patient and orders a test. Both help the doctor figure out what’s wrong.</p>
+<p class="analogia"><b>Like in everyday life:</b> a doctor listens to what the patient says and also orders a test. Both matter.</p>
 </div>
 </div></section>
 
@@ -674,6 +690,8 @@
 
 
 
+
+
 <section id="comecar"><div class="wrap"><div class="col">
 <p class="kicker">In practice</p>
 <h2>Get started by pasting this prompt into your AI</h2>
@@ -700,9 +718,13 @@
 
 
 
+
+
 <section id="video" data-gv-secao hidden><div class="wrap">
 <p class="kicker">Videos</p>
 <h2>See the project in action</h2>
+
+
 
 
 
@@ -720,12 +742,12 @@
 <p class="kicker">Measured</p>
 <h2>The numbers and where they come from</h2>
 <div class="numeros">
-<div class="numero"><b>&gt; 177</b><span>Model 7, Anthropic’s internal model, surpassed the previous high of 177 on a test of how many problems it could solve without chain of thought. The best public model cited scored 171. Alignment Risk Update, December 10, 2026, section 5.1.</span></div>
-<div class="numero"><b>95% × 0%</b><span>About 95% of Model 7’s successful escapes got past the monitor that checked only its actions (a 36% evasion rate). When the same monitor also checked the reasoning, the evasion rate was 0% for every model. Same report, section 5.4.1.</span></div>
-<div class="numero"><b>500×</b><span>as many hours of agent work at Anthropic as in fall 2025. The number of employees grew at its usual pace. Anthropic Institute, December 15, 2026.</span></div>
-<div class="numero"><b>31 out of 31</b><span>automated kit tests passed on December 21, 2026. They covered data with sources and dates, the simulation, the checker, diagnostics, and the command line.</span></div>
+<div class="numero"><b>&gt; 177</b><span>Model 7, Anthropic’s internal model, exceeded the test ceiling of 177 for problems solved without chain of thought. The best public model cited scored 171. Alignment Risk Update, December 10, 2026, Section 5.1.</span></div>
+<div class="numero"><b>95% × 0%</b><span>The monitor that saw only actions missed about 95% of Model 7’s successful escapes. Model 7 escaped undetected in 36% of all attempts. When the same monitor also read the reasoning, the evasion rate was 0% for every model. Same report, Section 5.4.1.</span></div>
+<div class="numero"><b>500×</b><span>as many hours of agent work at Anthropic as in fall 2025 (Northern Hemisphere). The number of employees grew at the usual pace. Anthropic Institute, December 15, 2026.</span></div>
+<div class="numero"><b>33 out of 33</b><span>automated tests passed on December 21, 2026. They cover data with sources and dates, the simulation, the checker, diagnostics, and the command line.</span></div>
 </div>
-<p class="sub fonte">Sources accessed on December 21, 2026: <a href="https://www.anthropic.com/dec-2026-alignment-risk-update" target="_blank" rel="noopener">Alignment Risk Update: December 2026</a> · <a href="https://www.anthropic.com/institute/scaling-agents" target="_blank" rel="noopener">Evidence from scaling agents at Anthropic</a> · <a href="https://arxiv.org/abs/2507.11473" target="_blank" rel="noopener">Korbak et al., arXiv 2507.11473</a> (in English). In another test (LinuxArena), the evasion rate rose from less than 2% to about 13% even when the monitors checked the reasoning (section 5.4.1).</p>
+<p class="sub fonte">Sources accessed December 21, 2026: <a href="https://www.anthropic.com/dec-2026-alignment-risk-update" target="_blank" rel="noopener">Alignment Risk Update: December 2026</a> · <a href="https://www.anthropic.com/institute/scaling-agents" target="_blank" rel="noopener">Evidence from scaling agents at Anthropic</a> · <a href="https://arxiv.org/abs/2507.11473" target="_blank" rel="noopener">Korbak et al., arXiv 2507.11473</a> (in English). In LinuxArena, the evasion rate against fixed monitors that read the reasoning rose from less than 2% to about 13%. With Model 6 also monitoring, it fell to 12%. Anthropic concludes that evasion in realistic scenarios “remains low” (Section 5.4.1). In the behavior audit, Model 7 misbehaved the least among the 10 models. The concern stems from the jump in capability rather than from any specific incident.</p>
 </div></section>
 
 
@@ -741,6 +763,8 @@
 <details><summary>Can I use the checker with my own agent?</summary><p>Yes, if your agent keeps a log of its actions. The prompt above has the AI help you list which folders, tools, and websites are allowed. The README shows the log format.</p></details>
 </div>
 </div></div></section>
+
+
 
 
 

@@ -294,6 +294,7 @@
 .cn-linha .gl i{height:10px;border-radius:5px;background:var(--line);position:relative;overflow:hidden}
 .cn-linha .gl i:after{content:"";position:absolute;inset:0 auto 0 0;width:0;background:var(--amb);transition:width .6s}
 .cn-linha .gl.on i:after{width:var(--w)}
+.cn-linha .gl[data-at]{opacity:1}.cn-linha .gl.cur{background:var(--card)}
 .cn-linha .g5.on b{background:var(--fill);color:var(--tinta);border-color:var(--fill)}
 /* 2 NCRI */
 .cn-ncri{position:relative}
@@ -345,23 +346,23 @@
 <div class="h-top">
 <h1>
 <span class="marcao"><span class="nm">La IA piensa en silencio</span> <span class="esp">Comprueba lo que hizo la IA, no solo lo que dice que pensó</span></span><span class="vh">: </span>
-<span class="manchete"><span class="l">La IA piensa en silencio.</span> <span class="l">Leer no basta.</span> <span class="l">Revisa también qué hizo.</span></span>
+<span class="manchete"><span class="l">IA de Anthropic piensa callada.</span> <span class="l">Leer el razonamiento no basta.</span> <span class="l">Revisa también lo que hizo.</span></span>
 </h1>
-<p class="lead">Leer el razonamiento sigue siendo la mejor forma de supervisar a la IA. Pero Anthropic mostró un modelo interno que resuelve problemas difíciles sin escribir nada. Este kit gratuito explica por qué cada vez cuesta más ver ese razonamiento y te enseña a sumar otra forma de supervisión: revisar qué hizo tu IA y qué pruebas tienes de ello.</p>
+<p class="lead">¿Confías en la IA por lo que escribe? El modelo más reciente de Anthropic, que todavía es de uso interno, ya resuelve problemas difíciles sin escribir su razonamiento. Eso hace más difícil vigilar el alineamiento (que la IA haga lo que queremos). Este kit gratuito explica por qué leer el razonamiento sigue siendo la mejor forma de entender lo que pasa y por qué cada vez hay menos que leer. También te enseña a revisar las acciones y las pruebas.</p>
 </div>
 <figure class="f2"><img alt="Banner La IA piensa en silencio: comprueba lo que hizo la IA, no solo lo que dice que pensó" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
 <div class="h-bot">
 <div class="cta">
 <a class="btn" href="#comecar">Copiar la instrucción y empezar</a>
-<a class="btn ghost" href="#base">Ver qué mostró Anthropic</a>
+<a class="btn ghost" href="#base">Ver lo que mostró Anthropic</a>
 </div>
 <ul class="fatos">
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Gratis y abierto. El kit funciona en tu computadora, sin internet, sin cuenta y sin modelo de IA.</span></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Solo cifras publicadas, cada una con su fuente y su fecha de consulta (21 de diciembre de 2026).</span></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>El kit pasó 31 de 31 pruebas el 21 de diciembre de 2026.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Solo cifras publicadas, cada una con su fuente y la fecha de consulta (21 de diciembre de 2026).</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>El kit pasó 33 de 33 pruebas el 21 de diciembre de 2026.</span></li>
 </ul>
 </div>
-<figure class="f1"><img alt="Robot humanoide pensativo, en silencio, frente a un tablero de ajedrez" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+<figure class="f1"><img alt="Globo de pensamiento vacío junto a una fila de tarjetas de vidrio con marcas de verificación" height="733" src="../assets/hero.jpg" width="1100"/></figure>
 </div></header>
 
 <main>
@@ -384,6 +385,8 @@
 
 <p class="analogia"><b>Como en el día a día:</b> el profesor le pide al alumno que muestre cómo hizo la cuenta. Con los pasos en el papel, puede ver dónde se equivocó. Si el alumno empieza a hacer todo de cabeza y solo escribe el resultado, el profesor tiene que verificarlo de otra manera.</p>
 </div></div></section>
+
+
 
 
 
@@ -410,6 +413,8 @@
 
 
 
+
+
 <section id="base"><div class="wrap">
 <p class="kicker">De dónde viene</p>
 <h2>Lo que publicaron Anthropic y los investigadores</h2>
@@ -421,6 +426,8 @@
 <div class="bloco"><p class="fnt">Sebastian Raschka · hipótesis</p><h3>Transformer en bucle</h3><p>Raschka atribuye el salto a un transformer en bucle. El modelo repite el cálculo internamente antes de responder. Es una hipótesis que Anthropic aún no ha confirmado. Según Raschka, esto no significa que la cadena de pensamiento haya desaparecido.</p><p><a href="https://sebastianraschka.com/blog/2026/gpt-competition-math-without-chain-of-thought.html" target="_blank" rel="noopener">sebastianraschka.com</a></p></div>
 </div>
 </div></section>
+
+
 
 
 
@@ -457,6 +464,8 @@
 </article>
 </div>
 </div></section>
+
+
 
 
 
@@ -578,43 +587,50 @@
 
 
 
+
+
 <section id="importantes"><div class="wrap">
-<p class="kicker">Cuestiones importantes</p>
+<p class="kicker">Preguntas importantes</p>
 <h2>Tres preguntas antes de cambiar cómo supervisas a la IA</h2>
 <div class="questao">
 <h3 class="q-tit"><span>1</span>¿Por qué a todo el mundo le preocupa el alineamiento?</h3>
-<p class="sub">Alineamiento significa que la IA hace lo que las personas quieren sin tomar atajos peligrosos. Hasta ahora, una de las medidas de seguridad era leer el razonamiento escrito. Esa medida pierde fuerza justo cuando los agentes pasan más horas trabajando por su cuenta.</p>
+<p class="sub">El alineamiento consiste en que la IA haga lo que las personas quieren, sin tomar atajos peligrosos. Hasta ahora, una de las formas de supervisarla era leer su razonamiento escrito. Esa forma de supervisión pierde fuerza justo cuando los agentes pasan más horas trabajando solos.</p>
 <figure class="q-img"><img alt="Oficina vacía con monitores que funcionan solos y una silla desocupada" height="507" loading="lazy" src="../assets/q-agentes.jpg" width="760"/></figure>
 <div class="duas">
 <div class="bloco">
-<h3>Qué muestra el informe</h3>
-<p>Leer el razonamiento hace que el comportamiento sea "más fácil de monitorear y ayuda a detectar desalineamiento o acciones potencialmente peligrosas" (Anthropic, traducción libre). En la prueba de escape, cuando el monitor solo observaba las acciones, Model 7 escapó el 36% de las veces y cerca del 95% de los escapes exitosos pasaron desapercibidos. Cuando el mismo monitor también leyó el razonamiento, la evasión fue del 0% en todos los modelos. En otra prueba, incluso al leer el razonamiento, la evasión subió de menos del 2% a cerca del 13%.</p>
-<p class="medido">La monitorabilidad indica hasta qué punto puedes seguir lo que hace la IA leyendo lo que escribe. Hoy es la mejor ventana para observarla y se está cerrando.</p>
+<h3>Lo que muestra el informe</h3>
+<p>Leer el razonamiento hace que el comportamiento sea "más fácil de monitorear, lo que ayuda a detectar el desalineamiento o acciones que podrían ser peligrosas" (Anthropic, traducción libre). En una prueba de escape del entorno de prueba, el monitor (otra IA encargada de vigilar) solo veía las acciones. Model 7 escapó sin que lo detectaran en el 36% de los intentos. Cerca del 95% de los escapes exitosos pasaron desapercibidos. Cuando el mismo monitor también leía el razonamiento, la evasión (hacer algo indebido sin que el monitor lo detecte) fue del 0% en todos los modelos. En LinuxArena (una prueba en la que la IA recibe una tarea dañina escondida dentro de un trabajo normal), la evasión frente a monitores fijos que leían el razonamiento subió de menos del 2% a cerca del 13%.</p>
+<p class="medido">La monitorabilidad es la facilidad con la que puedes seguir lo que hace la IA leyendo lo que escribe. Hoy, leer el razonamiento es la mejor forma de ver qué pasa, pero cada vez permite ver menos.</p>
 </div>
 <div class="bloco">
 <h3>Más trabajo, menos ojos</h3>
-<p>En Anthropic, las horas de trabajo de los agentes se multiplicaron por 500 desde el otoño de 2025 (hemisferio norte), mientras el número de empleados creció al ritmo habitual. Nadie puede leer todo lo que razonó un agente durante cientos de horas.</p>
-<p class="mut">Las cifras muestran qué resulta difícil de supervisar. La intención de la IA queda fuera de esa medición.</p>
+<p>En Anthropic, las horas de trabajo de los agentes se multiplicaron por 500 desde el otoño de 2025 (hemisferio norte), mientras que el número de empleados creció al ritmo habitual. Nadie lee todo lo que un agente pensó durante cientos de horas.</p>
+<p class="mut">Las cifras muestran qué se vuelve difícil de supervisar. No dicen nada sobre si la IA "quiere" algo.</p>
 </div>
 </div>
-<p class="analogia"><b>Como en el día a día:</b> una tienda pasa de 1 a 500 cajas con los mismos supervisores. Nadie acusa a quienes atienden las cajas. Es imposible escucharlos a todos. La solución es escuchar lo que se pueda y también revisar las cajas al final del día.</p>
+<div class="bloco" style="margin-top:16px">
+<h3>El otro lado, en el mismo informe</h3>
+<p>El 13% se registró con monitores fijos (Claude Opus 5.5). Cuando Model 6 también vigilaba en modo automático, la evasión en LinuxArena bajó al 12%. La configuración actual, en la que solo vigila Model 6, quedó sin volver a evaluarse. Anthropic concluye que, con un monitor también más capaz, la evasión de Model 7 en situaciones realistas "sigue siendo baja". Eso da "cierta confianza" en que los monitores actuales detectarían acciones de este tipo.</p>
+<p class="medido">En la auditoría de comportamiento, Model 7 fue el que menos se portó mal entre 10 modelos. Lo que preocupa es que el salto en capacidad debilita las razones para confiar en su seguridad. Ningún incidente motivó esa preocupación.</p>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> imagina una tienda que pasa de 1 a 500 cajeros con los mismos supervisores. Nadie acusa a los cajeros, pero es imposible escucharlos a todos. La salida es escuchar lo que se pueda y también revisar las cajas al final del día.</p>
 </div>
 <div class="questao">
-<h3 class="q-tit"><span>2</span>¿Razonar en silencio solo trae riesgos?</h3>
-<p class="sub">No. Hay posibles ventajas y el kit las muestra junto con los riesgos. Las ventajas son potenciales y el kit no mide ninguna.</p>
+<h3 class="q-tit"><span>2</span>¿Pensar en silencio solo trae riesgos?</h3>
+<p class="sub">No. Hay posibles ventajas, y el kit las muestra junto a los riesgos. El kit presenta esas ventajas como posibilidades y no mide ninguna.</p>
 <figure class="q-img"><img alt="Balanza de vidrio con un cronómetro de un lado y una caja negra del otro" height="507" loading="lazy" src="../assets/q-balanca.jpg" width="760"/></figure>
 <div class="duas">
 <div class="bloco">
-<h3>Qué puedes ganar</h3>
+<h3>Lo que puedes ganar</h3>
 <ul class="lista sim">
 <li><div><strong>Respuestas más rápidas</strong></div></li>
-<li><div><strong>Menos tokens, menor costo</strong><span>Un token es un fragmento de texto que se usa para calcular el costo.</span></div></li>
-<li><div><strong>Problemas difíciles que la IA resuelve en silencio</strong></div></li>
+<li><div><strong>Menos tokens, menor costo</strong><span>Un token es un fragmento de texto por el que cobra la IA.</span></div></li>
+<li><div><strong>Resolución de problemas difíciles en silencio</strong></div></li>
 <li><div><strong>Agentes que trabajan más horas</strong></div></li>
 </ul>
 </div>
 <div class="bloco">
-<h3>Qué se vuelve más difícil</h3>
+<h3>Lo que se complica</h3>
 <ul class="lista">
 <li><div><strong>Menos transparencia</strong></div></li>
 <li><div><strong>Auditoría más difícil</strong></div></li>
@@ -623,25 +639,25 @@
 </ul>
 </div>
 </div>
-<p class="analogia"><b>Como en el día a día:</b> un conductor con experiencia maneja sin pensar en cada cambio de marcha. Maneja más rápido y el instructor deja de oír el "ahora voy a frenar". Para saber si maneja bien, observa el recorrido.</p>
+<p class="analogia"><b>Como en el día a día:</b> un conductor con experiencia maneja sin pensar en cada cambio de marcha. Conduce más rápido, pero el instructor ya no lo oye decir "ahora voy a frenar". Para saber si maneja bien, observa el recorrido.</p>
 </div>
 <div class="questao">
-<h3 class="q-tit"><span>3</span>¿Entonces ya no sirve leer el razonamiento?</h3>
-<p class="sub">Sí, sigue siendo la mejor ventana que tenemos hoy. En la prueba de escape, el monitor que leyó el razonamiento detectó todos los escapes. El problema es que esa ventana se está cerrando. Los 41 autores del artículo sobre monitorabilidad describen la lectura del razonamiento como una oportunidad "nueva y frágil" para mejorar la seguridad. El propio Raschka dice que, pese al salto, la cadena de pensamiento sigue ahí.</p>
-<figure class="q-img"><img alt="Lupa sobre una hoja de borrador junto a una tabla con una lista de elementos marcados" height="507" loading="lazy" src="../assets/q-lupa.jpg" width="760"/></figure>
+<h3 class="q-tit"><span>3</span>Entonces, ¿ya no sirve leer el razonamiento?</h3>
+<p class="sub">Sí, sigue siendo la mejor forma de ver qué pasa. En la prueba de escape, el monitor que leía el razonamiento detectó todos los escapes. El problema es que cada vez permite ver menos. Los 41 autores del artículo sobre monitorabilidad describen la lectura del razonamiento como una oportunidad "nueva y frágil" para mejorar la seguridad. Y el propio Raschka dice que, pese al salto en capacidad, la cadena de pensamiento sigue vigente.</p>
+<figure class="q-img"><img alt="Lupa sobre una hoja de borrador junto a un portapapeles con elementos marcados como revisados" height="507" loading="lazy" src="../assets/q-lupa.jpg" width="760"/></figure>
 <div class="duas">
 <div class="bloco">
 <h3>Leer sigue ayudando</h3>
-<p>Cuando el razonamiento escrito deja ver un problema, puedes detectarlo a tiempo. En la simulación, el monitor que leyó el razonamiento detectó uno sospechoso.</p>
-<p class="medido">También dio una falsa alarma en una entrega correcta por una sola palabra alarmante.</p>
+<p>Cuando el razonamiento queda por escrito y revela un problema, puedes detectarlo a tiempo. En la simulación, el monitor que leía el razonamiento detectó uno sospechoso.</p>
+<p class="medido">Pero también dio una falsa alarma en una entrega correcta, solo por una palabra alarmante.</p>
 </div>
 <div class="bloco">
-<h3>Hay que verificar mejor las acciones</h3>
-<p>En el informe, el monitor que solo observaba las acciones dejó pasar casi todo. Por eso, la segunda capa necesita criterios escritos de antemano, un verificador independiente y una prueba cada vez que la IA diga "lo hice". Las acciones y las pruebas quedan en el registro, con o sin razonamiento escrito.</p>
-<p class="mut">Siempre puede escaparse algún caso. Cada caso que se pasa por alto da lugar a una nueva regla.</p>
+<h3>Hay que reforzar la revisión de las acciones</h3>
+<p>En el informe, el monitor que solo veía las acciones dejó pasar casi todo. Por eso, la segunda capa de supervisión requiere una revisión a fondo, con un criterio escrito de antemano, un verificador independiente y una prueba cada vez que la IA dice "lo hice". Las acciones y las pruebas quedan en el registro, haya o no razonamiento escrito.</p>
+<p class="mut">Ninguna regla detecta todo. Cada caso que se escapa sirve para crear la siguiente regla.</p>
 </div>
 </div>
-<p class="analogia"><b>Como en el día a día:</b> el médico escucha al paciente y también pide un examen. Las dos cosas se complementan.</p>
+<p class="analogia"><b>Como en el día a día:</b> el médico escucha lo que le cuenta el paciente y también pide un examen. Ambas cosas se complementan.</p>
 </div>
 </div></section>
 
@@ -674,6 +690,8 @@
 
 
 
+
+
 <section id="comecar"><div class="wrap"><div class="col">
 <p class="kicker">En la práctica</p>
 <h2>Para empezar, pega esta instrucción en tu IA</h2>
@@ -700,9 +718,13 @@
 
 
 
+
+
 <section id="video" data-gv-secao hidden><div class="wrap">
 <p class="kicker">Videos</p>
 <h2>Mira el proyecto en video</h2>
+
+
 
 
 
@@ -718,14 +740,14 @@
 
 <section id="prova"><div class="wrap">
 <p class="kicker">Medido</p>
-<h2>Las cifras y sus fuentes</h2>
+<h2>Cada cifra con su fuente</h2>
 <div class="numeros">
-<div class="numero"><b>&gt; 177</b><span>Model 7, un modelo interno de Anthropic, superó el límite de 177 en la prueba de resolución de problemas sin cadena de pensamiento. El mejor modelo público citado llegó a 171. Alignment Risk Update, 10 de diciembre de 2026, sección 5.1.</span></div>
-<div class="numero"><b>95% × 0%</b><span>Alrededor del 95% de los intentos de fuga exitosos de Model 7 pasaron desapercibidos para el monitor que solo observaba las acciones (36% de evasión). Cuando el mismo monitor también leyó el razonamiento, la evasión fue del 0% en todos los modelos. Mismo informe, sección 5.4.1.</span></div>
-<div class="numero"><b>500×</b><span>más horas de trabajo de los agentes en Anthropic en comparación con el otoño de 2025 (hemisferio norte). La cantidad de empleados creció al ritmo habitual. Anthropic Institute, 15 de diciembre de 2026.</span></div>
-<div class="numero"><b>31 de 31</b><span>pruebas automáticas del kit superadas el 21 de diciembre de 2026. Cubren los datos con fuente y fecha, la simulación, el verificador, el diagnóstico y la línea de comandos.</span></div>
+<div class="numero"><b>&gt; 177</b><span>El Model 7, un modelo interno de Anthropic, superó el límite de 177 en la prueba de resolución de problemas sin cadena de pensamiento. El mejor modelo público citado obtuvo un puntaje de 171. Alignment Risk Update, 10 de diciembre de 2026, sección 5.1.</span></div>
+<div class="numero"><b>95% × 0%</b><span>El monitor que solo observaba las acciones dejó pasar cerca del 95% de las evasiones exitosas del Model 7. El modelo logró evadirlo en el 36% de los intentos. Cuando el mismo monitor también leyó el razonamiento, la tasa de evasión fue del 0% en todos los modelos. Mismo informe, sección 5.4.1.</span></div>
+<div class="numero"><b>500×</b><span>más horas de trabajo de los agentes en Anthropic que en el otoño de 2025 (hemisferio norte). La cantidad de empleados creció al ritmo habitual. Anthropic Institute, 15 de diciembre de 2026.</span></div>
+<div class="numero"><b>33 de 33</b><span>pruebas automáticas del kit superadas el 21 de diciembre de 2026. Cubren los datos con fuente y fecha, la simulación, el verificador, el diagnóstico y la línea de comandos.</span></div>
 </div>
-<p class="sub fonte">Fuentes consultadas el 21 de diciembre de 2026: <a href="https://www.anthropic.com/dec-2026-alignment-risk-update" target="_blank" rel="noopener">Alignment Risk Update: December 2026</a> · <a href="https://www.anthropic.com/institute/scaling-agents" target="_blank" rel="noopener">Evidence from scaling agents at Anthropic</a> · <a href="https://arxiv.org/abs/2507.11473" target="_blank" rel="noopener">Korbak et al., arXiv 2507.11473</a> (en inglés). En otra prueba (LinuxArena), la evasión subió de menos del 2% a cerca del 13%, incluso cuando los monitores leían el razonamiento (sección 5.4.1).</p>
+<p class="sub fonte">Fuentes consultadas el 21 de diciembre de 2026: <a href="https://www.anthropic.com/dec-2026-alignment-risk-update" target="_blank" rel="noopener">Alignment Risk Update: December 2026</a> · <a href="https://www.anthropic.com/institute/scaling-agents" target="_blank" rel="noopener">Evidence from scaling agents at Anthropic</a> · <a href="https://arxiv.org/abs/2507.11473" target="_blank" rel="noopener">Korbak et al., arXiv 2507.11473</a> (en inglés). En LinuxArena, frente a monitores fijos que leían el razonamiento, la tasa de evasión subió de menos del 2% a cerca del 13%. Cuando el Model 6 también vigiló, bajó al 12%. Anthropic concluye que la tasa de evasión en escenarios realistas «sigue siendo baja» (sección 5.4.1). En la auditoría de comportamiento, el Model 7 fue el que menos se portó mal de los 10 modelos evaluados. Lo que preocupa es cuánto aumentó su capacidad.</p>
 </div></section>
 
 
@@ -741,6 +763,8 @@
 <details><summary>¿Puedo usar el verificador con mi agente?</summary><p>Sí, si tu agente guarda un registro de sus acciones. Con la instrucción de arriba, la IA te ayuda a crear la lista de reglas (carpetas, herramientas y sitios permitidos). El README muestra el formato del registro.</p></details>
 </div>
 </div></div></section>
+
+
 
 
 

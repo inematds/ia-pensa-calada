@@ -175,6 +175,11 @@ class Verifica(unittest.TestCase):
         self.assertIn("APROVADA", out)
         self.assertIn("nota 10/10", out)
 
+    def test_reprovada_diz_por_que(self):
+        rc, out, _ = rodar("verifica", str(EXEC / "r7-evidencia-contradiz.json"))
+        self.assertEqual(rc, 1)
+        self.assertIn("REPROVADA — falhou 1 item obrigatório (nota 8/10", out)
+
 
 class Monitor(unittest.TestCase):
     def setUp(self):
@@ -251,6 +256,18 @@ class Diagnostico(unittest.TestCase):
     def test_resposta_invalida(self):
         with self.assertRaises(ValueError):
             diagnostico.normalizar("talvez")
+
+    def test_stdin_curto_mensagem_amigavel(self):
+        import sys
+        velho = sys.stdin
+        sys.stdin = io.StringIO("s\nn\n")
+        try:
+            rc, _, err = rodar("diagnostico")
+        finally:
+            sys.stdin = velho
+        self.assertEqual(rc, 2)
+        self.assertIn("as respostas acabaram antes da pergunta 3 de 10", err)
+        self.assertNotIn("EOF when reading", err)
 
     def test_cli(self):
         rc, out, _ = rodar("diagnostico", "--respostas", "s,n,s,s,s,n,s,n,s,s")

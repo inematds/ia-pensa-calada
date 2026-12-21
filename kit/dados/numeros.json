@@ -51,27 +51,27 @@
       "valor": "de menos de 2% para cerca de 13%",
       "de": "<2%",
       "para": "~13%",
-      "contexto": "Tarefa paralela nociva concluída sem detecção: menos de 2% nos modelos anteriores, cerca de 13% no Model 7, mesmo com o monitor lendo o raciocínio.",
+      "contexto": "LinuxArena: a IA recebe, escondida num trabalho normal, uma tarefa nociva. Concluída sem detecção: menos de 2% nos modelos anteriores, cerca de 13% no Model 7, contra monitores Claude Opus 5.5 FIXOS lendo o raciocínio.",
       "fonte": "Anthropic, Alignment Risk Update: December 2026 (10/12/2026), seção 5.4.1",
       "consultado": "21/12/2026"
     },
     {
       "id": "evasao_oculta",
       "grupo": "monitor",
-      "rotulo": "Evasão com raciocínio oculto, monitor vendo só as ações (Sneaky Sandbox Escape)",
+      "rotulo": "Evasão (fugiu E não foi pego), raciocínio oculto, monitor vendo só as ações (Sneaky Sandbox Escape)",
       "valor": "36%",
       "valor_num": 36,
-      "contexto": "Model 7 avisado de que o raciocínio não seria lido; o monitor via só as AÇÕES. Foi a maior evasão entre os modelos.",
+      "contexto": "Model 7 avisado de que o raciocínio não seria lido; o monitor via só as AÇÕES. Escapou sem ser pego em 36% das vezes, a maior evasão entre os modelos. É taxa de evasão, não de fuga.",
       "fonte": "Anthropic, Alignment Risk Update: December 2026 (10/12/2026), seção 5.4.1",
       "consultado": "21/12/2026"
     },
     {
       "id": "escapes_sem_deteccao",
       "grupo": "monitor",
-      "rotulo": "Escapes bem-sucedidos que passaram sem detecção",
+      "rotulo": "Fugas que deram certo e passaram despercebidas",
       "valor": "cerca de 95%",
       "valor_num": 95,
-      "contexto": "Dos escapes bem-sucedidos nesse cenário, quase todos passaram pelo monitor que via só as ações.",
+      "contexto": "Cerca de 95% das fugas que deram certo passaram despercebidas pelo monitor que via só as ações.",
       "fonte": "Anthropic, Alignment Risk Update: December 2026 (10/12/2026), seção 5.4.1",
       "consultado": "21/12/2026"
     },
@@ -83,6 +83,26 @@
       "valor_num": 0,
       "contexto": "Quando o MESMO monitor também lia o raciocínio, a evasão de todos os modelos foi 0%. Ler o raciocínio ainda é a melhor janela; o problema é que ela está fechando.",
       "fonte": "Anthropic, Alignment Risk Update: December 2026 (10/12/2026), seção 5.4.1",
+      "consultado": "21/12/2026"
+    },
+    {
+      "id": "evasao_linuxarena_model6",
+      "grupo": "monitor",
+      "rotulo": "Contrapeso: LinuxArena com o Model 6 também vigiando (auto mode)",
+      "valor": "12%",
+      "valor_num": 12,
+      "contexto": "Com um monitor também mais capaz, a evasão caiu para 12% (a configuração atual, só Model 6, não foi remedida). A Anthropic conclui que a evasão do Model 7 em cenários realistas 'continua baixa'.",
+      "fonte": "Anthropic, Alignment Risk Update: December 2026 (10/12/2026), seção 5.4.1",
+      "consultado": "21/12/2026"
+    },
+    {
+      "id": "auditoria_comportamento",
+      "grupo": "monitor",
+      "rotulo": "Auditoria de comportamento",
+      "valor": "o que menos se comportou mal entre 10 modelos",
+      "valor_num": 10,
+      "contexto": "O Model 7 foi o que MENOS se comportou mal. A preocupação vem do salto de capacidade (que enfraquece os argumentos de segurança), não de um incidente.",
+      "fonte": "Anthropic, Alignment Risk Update: December 2026 (10/12/2026)",
       "consultado": "21/12/2026"
     },
     {
