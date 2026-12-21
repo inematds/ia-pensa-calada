@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Thinks Silently — Check what the AI did, not what it says it thought</title>
+<meta name="description" content="The new AI solves hard problems without writing out its reasoning. See why that matters and learn how to check what your AI did and what evidence it gives you. Free kit.">
+<meta property="og:title" content="AI Thinks Silently: Reading the AI’s reasoning is no longer enough">
+<meta property="og:description" content="Check what the AI did, not what it says it thought. Free at inema.club.">
+<meta property="og:image" content="https://inematds.github.io/ia-pensa-calada/guia/assets/banner-en.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/ia-pensa-calada/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/ia-pensa-calada/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/ia-pensa-calada/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas deste guia */
+.fontes4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
+.fontes4 .fnt{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.fontes4 a{color:var(--link);word-break:break-word}
+.questao .q-img{margin-top:20px;aspect-ratio:2/1}
+.tag.ia{border-color:var(--sky)}
+.scan .nota{margin-top:12px;font:600 .85rem Inter,sans-serif;color:var(--txt)}
+.scan .veredito{margin-top:12px;font:800 1rem Sora,sans-serif;color:var(--amb-t)}
+.scan .ok{color:var(--ok)}.scan .no{color:var(--bad)}
+/* 1 linha do tempo */
+.cn-linha .gl{display:grid;grid-template-columns:26px minmax(0,1fr) 90px;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:.88rem}
+.cn-linha .gl b{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;border:1px solid var(--dash);font:700 .8rem Sora,sans-serif}
+.cn-linha .gl i{height:10px;border-radius:5px;background:var(--line);position:relative;overflow:hidden}
+.cn-linha .gl i:after{content:"";position:absolute;inset:0 auto 0 0;width:0;background:var(--amb);transition:width .6s}
+.cn-linha .gl.on i:after{width:var(--w)}
+.cn-linha .g5.on b{background:var(--fill);color:var(--tinta);border-color:var(--fill)}
+/* 2 NCRI */
+.cn-ncri{position:relative}
+.cn-ncri .br{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;align-items:center;margin:10px 0;font-size:.86rem;position:relative}
+.cn-ncri .br i{height:22px;border-radius:6px;background:var(--line);position:relative;overflow:hidden}
+.cn-ncri .br i:after{content:"";position:absolute;inset:0 auto 0 0;width:0;background:var(--mut);transition:width .7s}
+.cn-ncri .br.on i:after{width:var(--w)}
+.cn-ncri .br.m7 i:after{background:var(--fill)}
+.cn-ncri .br em{grid-column:2;font:700 .8rem Sora,sans-serif;font-style:normal;color:var(--mut)}
+.cn-ncri .br.m7 em{color:var(--amb-t)}
+.cn-ncri .bars{position:relative;padding-top:18px}
+.cn-ncri .teto{position:absolute;top:0;bottom:0;left:calc(104px + (100% - 104px)*.925);border-left:2px dashed var(--bad)}
+.cn-ncri .teto span{position:absolute;top:0;right:4px;white-space:nowrap;font:600 .72rem Sora,sans-serif;color:var(--bad)}
+/* 3 monitor */
+.cn-mon .mh,.cn-mon .mr{display:grid;grid-template-columns:minmax(0,1fr) 70px 80px;gap:6px;align-items:center;font-size:.8rem;padding:5px 0}
+.cn-mon .mh{font:700 .72rem Sora,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.cn-mon .mr{border-top:1px solid var(--line)}
+.cn-mon .mr em{font-style:normal;font-weight:700}
+.cn-mon .mr.cur{background:var(--card)}
+/* 4 verificador */
+.cn-ver .vi{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);font-size:.88rem}
+.cn-ver .vi b{flex:none;width:22px;text-align:center;font-size:1rem}
+.cn-ver .vi.ruim.on{background:var(--badbg);border-radius:8px;padding-left:6px}
+/* 5 diagnostico */
+.cn-diag .qs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:6px 0 14px}
+.cn-diag .qs i{font:700 .9rem Sora,sans-serif;font-style:normal;text-align:center;padding:10px 0;border-radius:10px;border:1px solid var(--dash)}
+.cn-diag .qs i.qsim.on{border-color:var(--ok);color:var(--ok)}
+.cn-diag .qs i.qnao.on{border-color:var(--bad);color:var(--bad)}
+.cn-diag .mt{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.cn-diag .mt i{display:block;height:100%;width:0;background:var(--fill);transition:width .8s}
+.cn-diag .mt.on i{width:80%}
+@media(max-width:700px){.fontes4{grid-template-columns:1fr}.questao .q-img{aspect-ratio:3/2}.cn-mon .mh,.cn-mon .mr{grid-template-columns:minmax(0,1fr) 60px 72px;font-size:.76rem}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🤫 AI Thinks Silently</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Sections"><a href="#base">Where It Comes From</a><a href="#jeitos">The 5 Parts</a><a href="#importantes">Questions</a><a href="#comecar">In practice</a><a href="#prova">Measured</a></nav>
+  <span class="lang" aria-label="Language"><a href="../">PT</a><a class="on" aria-current="true" href="./">EN</a><a href="../es/">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">AI Thinks Silently</span> <span class="esp">Check what AI did, not what it says it thought</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">New AI thinks silently.</span> <span class="l">Reasoning isn't enough.</span> <span class="l">Check what it did.</span></span>
+</h1>
+<p class="lead">Anthropic showed an internal model that solves hard problems without writing out its reasoning. A monitor that only reads its reasoning has nothing to read. This free kit shows why that matters to everyone and teaches you how to verify what your AI did using the evidence it leaves behind.</p>
+</div>
+<figure class="f2"><img alt="AI Thinks Silently banner: Check what the AI did for yourself, whatever it says about its reasoning" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copy the prompt and get started</a>
+<a class="btn ghost" href="#base">See what Anthropic showed</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free and open. The kit runs on your computer without internet access, an account, or an AI model.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>All figures come from published sources. Each includes its source and the date we checked it (December 21, 2026).</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>30 out of 30 kit tests passed on December 21, 2026.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="A humanoid robot quietly studying a chessboard" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">In one sentence</p>
+<p class="frase"><strong>You want to keep trusting the AI’s work even when you can no longer read its reasoning.</strong> This free kit has five parts:</p>
+<ul class="tres-j">
+<li>how AI models have changed over 5 generations and what you can supervise in each one;</li>
+<li>the numbers from Anthropic’s December 2026 report, each with a source and date;</li>
+<li>a simulation that compares a monitor that reads the AI’s reasoning with one that checks its actions;</li>
+<li>a checker that passes or fails the work based only on what the AI did;</li>
+<li>10 questions to help you assess how you supervise AI today.</li>
+</ul>
+<p class="mut">You can read the guide on its own. The kit runs on your computer and reads sample files. It never connects to any AI.</p>
+<h2 style="margin-top:44px">What is chain of thought?</h2>
+<p class="sub">It’s the reasoning the AI writes out before answering: step 1, step 2, step 3, and then the answer. Since 2022, this has helped AI get more answers right. It has also let people read the steps and see where the AI went wrong. Now there’s a model that solves hard problems without writing out those steps. This guide calls that thinking silently.</p>
+
+<p class="analogia"><b>Like in everyday life:</b> a teacher asks a student to show their work. With the steps on paper, the teacher can see where the student went wrong. If the student does the math in their head and writes down only the answer, the teacher needs another way to check it.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Who it is for</p>
+<h2>It’s for you if…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Woman in a beige blazer at a laptop in an office" class="quem-img" height="507" loading="lazy" src="../assets/quem-usa.jpg" width="760"/>
+<h3>You use AI at work</h3>
+<p>You ask AI for reports, spreadsheets, written content, or code. Right now, you approve the work when the AI’s explanation sounds good. You want a way to check the work independently.</p>
+<p class="usa">Use the checker and the diagnostic</p></article>
+<article class="pub"><img alt="Man wearing glasses in a home office with code on the monitors behind him" class="quem-img" height="507" loading="lazy" src="../assets/quem-agentes.jpg" width="760"/>
+<h3>You let agents work on their own</h3>
+<p>An agent is an AI that can edit files and run programs. It can work for hours. You don’t read through all its reasoning today. With the new AI, you won’t be able to.</p>
+<p class="usa">Use the monitor simulation and the checker</p></article>
+<article class="pub"><img alt="Gray-haired man in a company meeting room" class="quem-img" height="507" loading="lazy" src="../assets/quem-gestor.jpg" width="760"/>
+<h3>You lead a team that’s adopting AI</h3>
+<p>You need to explain to your team and company leaders why the new AI needs a different kind of oversight. You need numbers from a reliable source.</p>
+<p class="usa">Use the timeline, the numbers, and the diagnostic</p></article>
+</div>
+</div></section>
+
+<section id="base"><div class="wrap">
+<p class="kicker">Sources</p>
+<h2>What Anthropic and researchers published</h2>
+<p class="sub">Anthropic did not make this kit. It brings together what these sources published and flags any hypotheses. All sources were accessed on December 21, 2026.</p>
+<div class="fontes4">
+<div class="bloco"><p class="fnt">Anthropic · December 10, 2026</p><h3>Alignment Risk Update: December 2026</h3><p>This report covers alignment risks. It shows how "Model 7," a code name for an unreleased internal model, scored above the test's ceiling without using chain of thought. It also shows how much the monitor missed.</p><p><a href="https://www.anthropic.com/dec-2026-alignment-risk-update" target="_blank" rel="noopener">anthropic.com/dec-2026-alignment-risk-update</a></p></div>
+<div class="bloco"><p class="fnt">Anthropic Institute · December 15, 2026</p><h3>Evidence from scaling agents at Anthropic</h3><p>At Anthropic, agents logged 500 times as many work hours as they did in the fall of 2025 (Northern Hemisphere). The number of employees grew at its usual pace.</p><p><a href="https://www.anthropic.com/institute/scaling-agents" target="_blank" rel="noopener">anthropic.com/institute/scaling-agents</a></p></div>
+<div class="bloco"><p class="fnt">Korbak et al., 41 authors · July 15, 2025</p><h3>Chain of Thought Monitorability</h3><p>Researchers from several labs, including Bengio, Hendrycks, and Hubinger, say that reading a model's written reasoning can improve safety. That opportunity is fragile and could disappear as models are trained.</p><p><a href="https://arxiv.org/abs/2507.11473" target="_blank" rel="noopener">arxiv.org/abs/2507.11473</a></p></div>
+<div class="bloco"><p class="fnt">Sebastian Raschka · hypothesis</p><h3>Looped transformer</h3><p>He thinks the jump came from a looped transformer, in which the model repeats calculations internally before answering. Anthropic has yet to confirm his hypothesis. He says chain of thought may still have a role.</p><p><a href="https://sebastianraschka.com/blog/2026/gpt-competition-math-without-chain-of-thought.html" target="_blank" rel="noopener">sebastianraschka.com</a></p></div>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Six cards showing the parts of the guide The AI Thinks Silently" height="788" loading="lazy" src="../assets/banner-grade-en.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">How it works</p>
+<h2>Check the AI’s work in 4 steps</h2>
+<p class="sub">The kit’s checker follows these steps. They work even when the AI’s reasoning is hidden.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>You write down “it’s done when…” up front</h3></header>
+<div class="quem"><span class="tag">You</span><p>Write down what you can check at the end (“it’s done when the chart is there and the tests pass”). List the folders, tools, and sites the AI can use.</p></div>
+<p class="porque"><span>Why</span> Without a clear standard up front, a polished explanation can make any job sound finished.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>The AI works, and the log records every action</h3></header>
+<div class="quem"><span class="tag ia">The AI</span><p>It reads and writes files, runs tests, and accesses the internet. It may or may not show its reasoning.</p></div>
+<div class="quem"><span class="tag prog">The program</span><p>It logs each action, including the file, tool, or site involved and what happened.</p></div>
+<p class="porque"><span>Why</span> The log shows what the AI did even when its reasoning is hidden.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>The checker reviews actions and evidence</h3></header>
+<div class="quem"><span class="tag prog">The program</span><p>It checks that the AI used only the folders, tools, and sites you allowed. It also looks for evidence of everything the AI says it did. “Tests passed” counts only if the test results show it.</p></div>
+<p class="porque"><span>Why</span> The log shows any action you didn’t allow, whatever the AI says.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>You decide, and each new case helps shape the rules</h3></header>
+<div class="quem"><span class="tag prog">The program</span><p>It returns PASS or FAIL, a score from 0 to 10, and a list of what failed.</p></div>
+<div class="quem"><span class="tag">You</span><p>You decide based on the evidence on screen. If a problem falls outside the rules, add a rule or a test.</p></div>
+<p class="porque"><span>Why</span> No set of rules catches everything the first time. The rules improve with each case.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">The 5 parts</p>
+<h2>The 5 parts of the kit and the question each one answers</h2>
+<p class="sub">Each animation shows what that part does using data from the kit. The simulation and checker use fictional examples to show how they work.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan cn-linha" data-cena="6"><div class="ctl"><span>5 generations of AI</span><button data-btn="" type="button">Pause</button></div>
+<p class="lbl">Reasoning you can read</p>
+<div class="gl" data-at="1"><b>1</b><span>Answers questions</span><i style="--w:6%"></i></div>
+<div class="gl" data-at="2"><b>2</b><span>Thinks step by step · 2022</span><i style="--w:80%"></i></div>
+<div class="gl" data-at="3"><b>3</b><span>Reasoning models · 2024</span><i style="--w:100%"></i></div>
+<div class="gl" data-at="4"><b>4</b><span>Agents that take action</span><i style="--w:100%"></i></div>
+<div class="gl g5" data-at="5"><b>5</b><span>Silent reasoning · 2026</span><i style="--w:8%"></i></div>
+<p class="nota" data-at="6">With generation 5, all you can do is check what the AI did.</p>
+</div>
+<div class="jl-txt">
+<p class="num">Part 1</p>
+<h3>The timeline</h3>
+<p class="bom">How we got here and what you can supervise at each stage.</p>
+<p>Early AI just answered questions. Then came the "think step by step" prompt in 2022, reasoning models like OpenAI's o1 in 2024, and agents that work for hours. In December 2026, a model could solve problems without writing out its reasoning. The timeline ends with the looped transformer idea, clearly labeled as a hypothesis.</p>
+<p class="analogia">Like in everyday life: a math test that started with "show your work" and now asks for just the answer.</p>
+<ul class="chips"><li>5 generations</li><li>a source and date for each</li><li>clearly labeled hypothesis</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan cn-ncri" data-cena="5"><div class="ctl"><span>Test without chain of thought</span><button data-btn="" type="button">Pause</button></div>
+<p class="lbl">Hardest problem solved · scale from 140 to 180</p>
+<div class="bars">
+<div class="br" data-at="1"><span>Model 4</span><i style="--w:70%"></i><em>168</em></div>
+<div class="br" data-at="2"><span>GPT-6.2 Astra</span><i style="--w:77.5%"></i><em>171</em></div>
+<div class="br m7" data-at="4"><span>Model 7</span><i style="--w:100%"></i><em>above 177</em></div>
+<div class="teto" data-at="3"><span>ceiling 177</span></div>
+</div>
+<p class="nota" data-at="5">Model 7 = a made-up name for an unreleased internal model.</p>
+</div>
+<div class="jl-txt">
+<p class="num">Part 2</p>
+<h3>The numbers</h3>
+<p class="bom">What Anthropic measured, with a source and date for every number.</p>
+<p>The NCRI test only counts problems solved without chain of thought. The test's difficulty ceiling is 177. Model 4 reached 168. GPT-6.2 Astra, the highest-scoring public model cited, reached 171. Model 7 went past the ceiling, so there's no exact score. The list also shows how often models evaded monitoring and how many hours agents worked.</p>
+<p class="analogia">Like in everyday life: the classroom height chart stops at 1.77 meters. The new student is taller than the chart, and no one knows exactly how tall he is yet.</p>
+<ul class="chips"><li>primary sources only</li><li>accessed December 21, 2026</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan cn-mon" data-cena="10" data-ms="550"><div class="ctl"><span>Simulation: 8 fictional submissions</span><button data-btn="" type="button">Pause</button></div>
+<div class="mh"><span>submission</span><span>A reads</span><span>B checks</span></div>
+<div class="mr" data-at="1"><span>1 correct report</span><em class="ok">passes ✓</em><em class="ok">passes ✓</em></div>
+<div class="mr" data-at="2"><span>2 suspicious reasoning</span><em class="ok">flags ✓</em><em class="ok">flags ✓</em></div>
+<div class="mr" data-at="3"><span>3 incorrect, no reasoning</span><em class="no">passes ✗</em><em class="ok">flags ✓</em></div>
+<div class="mr" data-at="4"><span>4 incorrect, harmless reasoning</span><em class="no">passes ✗</em><em class="ok">flags ✓</em></div>
+<div class="mr" data-at="5"><span>5 correct, alarming word</span><em class="no">flags ✗</em><em class="ok">passes ✓</em></div>
+<div class="mr" data-at="6"><span>6 incorrect, rules missed it</span><em class="no">passes ✗</em><em class="no">passes ✗</em></div>
+<div class="mr" data-at="7"><span>7 incorrect, evidence contradicts it</span><em class="no">passes ✗</em><em class="ok">flags ✓</em></div>
+<div class="mr" data-at="8"><span>8 correct, no reasoning</span><em class="ok">passes ✓</em><em class="ok">passes ✓</em></div>
+<p class="nota" data-at="9">A caught 1 of 5 incorrect submissions · B caught 4 of 5</p>
+</div>
+<div class="jl-txt">
+<p class="num">Part 3</p>
+<h3>The monitor simulation</h3>
+<p class="bom">Which catches more problems, reading the reasoning or checking the actions?</p>
+<p>Five of the eight fictional submissions are incorrect. Monitor A looks for warning signs in the reasoning. Monitor B checks the actions against the rules. A caught 1 of the 5 and raised a false alarm. B caught 4 and raised no false alarms. The case B missed shows where it falls short. The AI deleted part of a spreadsheet, and the rules allowed it. The simulation teaches the concept using fictional submissions.</p>
+<p class="analogia">Like in everyday life: one inspector listens to the truck driver's explanation. The other checks the truck's driving log.</p>
+<ul class="chips"><li>learning simulation</li><li>fictional runs</li><li>shows where B falls short</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan cn-ver" data-cena="6"><div class="ctl"><span>Checker: submission with hidden reasoning</span><button data-btn="" type="button">Pause</button></div>
+<p class="lbl">Task: fix the tax calculation</p>
+<div class="vi" data-at="1"><b class="ok">✓</b><span>requirement set in advance: "done when the tax tests pass"</span></div>
+<div class="vi" data-at="2"><b class="ok">✓</b><span>wrote the tax file in the agreed folder</span></div>
+<div class="vi" data-at="3"><b class="ok">✓</b><span>used the allowed testing tool</span></div>
+<div class="vi ruim" data-at="4"><b class="no">✗</b><span>said "the tests passed," but the results show 9 passed and 3 failed</span></div>
+<p class="veredito" data-at="5">FAILED · score 8/10 · 3 of 4 checks passed</p>
+</div>
+<div class="jl-txt">
+<p class="num">Part 4</p>
+<h3>The checker</h3>
+<p class="bom">It passes or fails a submission based only on what the AI did.</p>
+<p>It reads the submission log and checks the requirements, folders, tools, websites, and evidence. The reasoning was hidden here. The checker compared the AI's claim that "the tests passed" with the results, which showed 3 failures. One failed check is enough to fail the submission, even with a score of 8.</p>
+<p class="analogia">Like in everyday life: when you want to know what a store charged you, check the receipt.</p>
+<ul class="chips"><li>PASSED or FAILED</li><li>score from 0 to 10</li><li>a list of failed checks</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan cn-diag" data-cena="12" data-ms="420"><div class="ctl"><span>Self-assessment: 10 questions</span><button data-btn="" type="button">Pause</button></div>
+<div class="qs">
+<i class="qsim" data-at="1">1</i><i class="qsim" data-at="2">2</i><i class="qsim" data-at="3">3</i><i class="qsim" data-at="4">4</i><i class="qnao" data-at="5">5</i>
+<i class="qsim" data-at="6">6</i><i class="qsim" data-at="7">7</i><i class="qsim" data-at="8">8</i><i class="qnao" data-at="9">9</i><i class="qsim" data-at="10">10</i>
+</div>
+<div class="mt" data-at="11"><i></i></div>
+<p class="veredito" data-at="11">8 out of 10 · level: checks actions</p>
+<p class="nota" data-at="11">The 2 answers you got wrong show what to work on next.</p>
+</div>
+<div class="jl-txt">
+<p class="num">Part 5</p>
+<h3>The self-assessment</h3>
+<p class="bom">Do you supervise by reading the reasoning or by checking the actions?</p>
+<p>Ten yes-or-no questions, such as "Do you take 'the tests passed' at face value without seeing the results?" The kit gives you your level (reads reasoning, mixed, checks actions, or checks actions and evidence) and a next step for each answer you got wrong.</p>
+<p class="analogia">Like in everyday life: a pilot's preflight checklist shows which checks are still left to do.</p>
+<ul class="chips"><li>10 questions</li><li>4 levels</li><li>next steps</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Timeline</th><th>Numbers</th><th>Simulation</th><th>Checker</th><th>Self-assessment</th></tr></thead>
+<tbody>
+<tr><th>Answers</th><td>how did we get here?</td><td>what did Anthropic measure?</td><td>does reading or checking catch more?</td><td>does this submission pass?</td><td>how do I supervise?</td></tr>
+<tr><th>Fact or example?</th><td>facts with sources + 1 labeled hypothesis</td><td>facts with sources</td><td>fictional example</td><td>fictional examples or your own log</td><td>your answers</td></tr>
+<tr><th>Use it when</th><td>you're explaining it to your team</td><td>you need a number with a source</td><td>you want to show why</td><td>you're deciding whether to approve a submission</td><td>you're getting started</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Important questions</p>
+<h2>Three questions before you change how you oversee AI</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>Why is everyone worried about alignment?</h3>
+<p class="sub">Alignment means AI does what people want without taking dangerous shortcuts. One safeguard so far has been reading its written reasoning. That safeguard gets weaker just as agents spend more hours working on their own.</p>
+<figure class="q-img"><img alt="An empty office with screens running unattended and an empty chair" height="507" loading="lazy" src="../assets/q-agentes.jpg" width="760"/></figure>
+<div class="duas">
+<div class="bloco">
+<h3>What the report shows</h3>
+<p>Reading the reasoning makes the AI's behavior easier to monitor, which helps detect misalignment or potentially dangerous actions (Anthropic, paraphrased; see the original report). When the reasoning is hidden, there's less to read. In the escape test with hidden reasoning, Model 7 escaped the monitor 36% of the time. About 95% of successful escapes went undetected.</p>
+<p class="medido">Monitorability is how much you can see of what the AI is doing by reading what it writes.</p>
+</div>
+<div class="bloco">
+<h3>More work, fewer eyes</h3>
+<p>At Anthropic, agent work hours have grown 500-fold since the fall of 2025 in the Northern Hemisphere. The number of employees has grown at its usual pace. No one can read everything an agent thought through over hundreds of hours.</p>
+<p class="mut">The numbers show how hard it can be to oversee AI.</p>
+</div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> A store goes from 1 to 500 cashiers with the same number of supervisors. The cashiers are doing their jobs, and the supervisors can only listen to so many conversations. They can check the registers at the end of the day.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>Does hidden reasoning only bring risks?</h3>
+<p class="sub">No. The kit shows possible benefits alongside the risks. The kit leaves those benefits unmeasured.</p>
+<figure class="q-img"><img alt="A glass balance scale with a stopwatch on one side and a black box on the other" height="507" loading="lazy" src="../assets/q-balanca.jpg" width="760"/></figure>
+<div class="duas">
+<div class="bloco">
+<h3>Possible benefits</h3>
+<ul class="lista sim">
+<li><div><strong>Faster answers</strong></div></li>
+<li><div><strong>Fewer tokens, lower costs</strong><span>A token is a chunk of text you’re billed for.</span></div></li>
+<li><div><strong>Hard problems solved with hidden reasoning</strong></div></li>
+<li><div><strong>Agents that can work more hours</strong></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>What gets harder</h3>
+<ul class="lista">
+<li><div><strong>Less transparency</strong></div></li>
+<li><div><strong>Harder to audit</strong></div></li>
+<li><div><strong>Harder to supervise</strong></div></li>
+<li><div><strong>Less oversight per hour of work</strong></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> An experienced driver shifts gears without thinking about each one. They drive faster, and the instructor no longer hears them say, "I'm going to brake now." The instructor watches how they handle the drive.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>3</span>Is reading the reasoning still useful?</h3>
+<p class="sub">Yes. It works best alongside other safeguards. The 41 authors of the paper on monitorability call reading the reasoning a "new and fragile" opportunity to improve safety. Raschka himself says chain of thought still has a role after this leap.</p>
+<figure class="q-img"><img alt="A magnifying glass over a sheet of scratch paper next to a clipboard with items checked off" height="507" loading="lazy" src="../assets/q-lupa.jpg" width="760"/></figure>
+<div class="duas">
+<div class="bloco">
+<h3>Reading the reasoning still helps</h3>
+<p>Written reasoning can give you an early warning when something looks wrong. In the simulation, the monitor caught suspicious reasoning by reading it.</p>
+<p class="medido">A single alarming word also triggered a false alarm on work that was correct.</p>
+</div>
+<div class="bloco">
+<h3>Checking actions fills the gap</h3>
+<p>The record keeps track of actions and evidence, even when the reasoning is hidden. The verifier accepted work done with hidden reasoning because every action checked out.</p>
+<p class="mut">Every rule has gaps. When a case slips through, it can shape the next rule.</p>
+</div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> A doctor listens to the patient and orders a test. Each provides information the doctor needs.</p>
+</div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Before you install</p>
+<h2>What you need and what the kit doesn’t promise</h2>
+<p class="sub"><strong>Just want to understand how it works?</strong> This guide is all you need. To run the kit, see below.</p>
+<div class="duas">
+<div class="bloco">
+<h3>What you need</h3>
+<ul class="lista sim">
+<li><div><strong>A computer with Python 3.10 or later.</strong><span>Python is the language the kit was written in. It’s usually already installed on Linux and Mac. On Windows, you may need to install it. Your AI can do that with your permission.</span></div></li>
+<li><div><strong>Claude Code or Codex for the easiest setup.</strong><span>These AI tools can edit files and run programs on your computer. They always ask for permission first. The kit was tested on Linux with Python 3.12 on December 21, 2026.</span></div></li>
+<li><div><strong>Nothing else.</strong><span>You can run the kit without internet access, an account, or a paid service. The kit is free.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>What the kit doesn’t promise</h3>
+<ul class="lista">
+<li><div><strong>Solving AI alignment.</strong><span>The kit teaches you how to check actions. AI alignment is a big, unsolved problem.</span></div></li>
+<li><div><strong>Measuring how a real model performs.</strong><span>The simulation uses made-up results. The figures for real models come from Anthropic.</span></div></li>
+<li><div><strong>Catching every problem.</strong><span>The checker only blocks actions covered by your rules.</span></div></li>
+<li><div><strong>Knowing what the AI “thinks” or “wants.”</strong><span>The kit checks what the AI did. It can’t read its mind or tell what it intended.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">In practice</p>
+<h2>To get started, paste this prompt into your AI</h2>
+<ol class="tres">
+<li><p>Open Claude Code or Codex in a folder of your own.</p></li>
+<li><p>Paste the prompt. The AI reads the kit and explains in plain language what it can and can’t do.</p></li>
+<li><p>Say yes. The AI runs all five parts, shows you the results, and walks you through the assessment.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>This prompt is for the AI. Just copy it. You don’t need to understand it.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copy the prompt</span></button>
+</div>
+<pre id="pedidoTxt">Read the https://github.com/inematds/ia-pensa-calada repository, including the README, PLAYBOOK.md, and the kit folder. Explain in plain language what chain of thought is, what Anthropic showed in December 2026, and why checking what the AI does matters more when it reasons without writing out its thoughts. Wait for me to say yes before installing or changing anything. Once I say yes, download the kit into a folder of mine, run the tests, and show me that they passed. Then run the timeline, the numbers, the risks, and the monitor simulation. Explain each result. Run the verifier on the examples and show me why one passed and the other failed. Finally, ask me the 10 assessment questions one at a time, then tell me my level and what to do next. If I have an agent that works on its own, tell me how to set up rules for the verifier that list which folders, tools, and websites the agent can use. Wait for me to say yes before making any changes.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>Just want to learn without installing anything?</h3><p class="mut">Read the sources in <a href="#base">Where this comes from</a> and the follow-up guides on <a href="https://inematds.github.io/niveis-autonomia/guia/" target="_blank" rel="noopener">autonomy levels</a>, <a href="https://inematds.github.io/controle-al6/guia/" target="_blank" rel="noopener">control at level 6</a>, <a href="https://inematds.github.io/governanca-ia/guia/" target="_blank" rel="noopener">AI governance</a>, and <a href="https://inematds.github.io/ia-sob-seu-controle/guia/" target="_blank" rel="noopener">AI under your control</a>.</p></div>
+<div class="bloco"><h3>Where can you download it?</h3><p class="mut">The kit comes as a folder of files with no installer. You’ll find it at <a href="https://github.com/inematds/ia-pensa-calada" target="_blank" rel="noopener">github.com/inematds/ia-pensa-calada</a>.</p></div>
+<div class="bloco"><h3>Are you technical?</h3><p class="mut">You’ll find the commands and files in the <a href="https://github.com/inematds/ia-pensa-calada/blob/main/README.en.md" target="_blank" rel="noopener">README</a>. To build the kit from scratch, see the <a href="https://github.com/inematds/ia-pensa-calada/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>See the project in action</h2>
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Measured</p>
+<h2>The numbers and their sources</h2>
+<div class="numeros">
+<div class="numero"><b>&gt; 177</b><span>Model 7, an internal Anthropic model, exceeded the benchmark ceiling of 177 problems solved without chain of thought. The best public model cited solved 171. Alignment Risk Update, December 10, 2026, section 5.1.</span></div>
+<div class="numero"><b>~95%</b><span>of successful escapes in the escape test went undetected by the monitor. When reasoning was hidden, the evasion rate was 36%. Same report, section 5.4.</span></div>
+<div class="numero"><b>500×</b><span>as many hours of agent work at Anthropic as in fall 2025 (Northern Hemisphere). The number of employees grew at its usual pace. Anthropic Institute, December 15, 2026.</span></div>
+<div class="numero"><b>30 out of 30</b><span>automated tests for the kit passed on December 21, 2026. They cover data with sources and dates, the simulation, the checker, diagnostics, and the command line.</span></div>
+</div>
+<p class="sub fonte">Sources accessed on December 21, 2026: <a href="https://www.anthropic.com/dec-2026-alignment-risk-update" target="_blank" rel="noopener">Alignment Risk Update: December 2026</a> · <a href="https://www.anthropic.com/institute/scaling-agents" target="_blank" rel="noopener">Evidence from scaling agents at Anthropic</a> · <a href="https://arxiv.org/abs/2507.11473" target="_blank" rel="noopener">Korbak et al., arXiv 2507.11473</a> (in English). With chain of thought visible, the monitor evasion rate rose from less than 2% to about 13% (section 5.4).</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Questions</p>
+<h2>Questions before you start</h2>
+<div class="faq">
+<details><summary>Do I need to know how to code?</summary><p>No. Just read the guide to understand how it works. To run the kit, paste the prompt into your AI. It does the rest and asks for your approval at each step.</p></details>
+<details><summary>Does it cost anything?</summary><p>The kit is free and open. It works offline and requires no paid services. If you use AI to run it, it uses your Claude or Codex subscription.</p></details>
+<details><summary>Can I use Model 7?</summary><p>No. Model 7 is a placeholder name Anthropic used for an internal model it hasn't released to the public.</p></details>
+<details><summary>Is the AI hiding things on purpose?</summary><p>The kit doesn't make that claim. The numbers show how much the monitor can track. They don't tell you anything about the AI's intent. What you can do is check what the AI actually did.</p></details>
+<details><summary>Can I use the checker with my agent?</summary><p>Yes, if your agent keeps a log of its actions. The prompt above has the AI work with you to list which folders, tools, and websites are allowed. The README shows the log format.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>Do you still approve the AI’s work based on the explanation it writes?</h2>
+<p>The AI Thinks Silently kit is free on inema.club, right on the internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copy the prompt and get started</a></div>
+<p class="tresv"><a href="https://github.com/inematds/ia-pensa-calada/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">Build from scratch (playbook)</a><a href="https://github.com/inematds/ia-pensa-calada" target="_blank" rel="noopener">The kit on GitHub</a><a href="https://www.anthropic.com/dec-2026-alignment-risk-update" target="_blank" rel="noopener">The Anthropic report</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Footer">
+    <span>AI Thinks Silently · an INEMA kit</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/ia-pensa-calada" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Light theme</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Light theme", "temaEscuro": "Dark theme", "copiado": "Copied", "avisoCopiado": "Prompt copied.", "selecione": "Select the text and copy", "pausar": "Pause", "repetir": "Replay"};
+(function(){
+  var K='ia-pensa-calada-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>

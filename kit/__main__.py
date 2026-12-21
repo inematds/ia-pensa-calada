@@ -130,7 +130,7 @@ def cmd_diagnostico(a):
         return _json(r)
     print(f"NÍVEL: {r['nivel']} · {r['pontos']}/{r['de']} respostas de quem confere ações")
     print(r["texto"])
-    print("Os 3 primeiros passos:")
+    print("Próximos passos (até 3):")
     for i, p in enumerate(r["passos"], 1):
         print(f"  {i}. {p}")
     return 0
