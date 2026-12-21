@@ -1,0 +1,104 @@
+{
+  "titulo": "Números verificados",
+  "consultado": "21/12/2026",
+  "aviso": "Model 7 é o pseudônimo de um modelo INTERNO da Anthropic, não lançado ao público.",
+  "numeros": [
+    {
+      "id": "ncri_teto",
+      "grupo": "ncri",
+      "rotulo": "Teto do teste NCRI (dificuldade máxima)",
+      "valor": "177",
+      "valor_num": 177,
+      "contexto": "No-CoT Reasoning Index: problemas resolvidos SEM cadeia de pensamento.",
+      "fonte": "Anthropic, Alignment Risk Update: December 2026 (10/12/2026), seção 5.1",
+      "consultado": "21/12/2026"
+    },
+    {
+      "id": "ncri_model4",
+      "grupo": "ncri",
+      "rotulo": "Model 4 no NCRI",
+      "valor": "168",
+      "valor_num": 168,
+      "contexto": "Outro modelo citado no relatório.",
+      "fonte": "Anthropic, Alignment Risk Update: December 2026 (10/12/2026), seção 5.1",
+      "consultado": "21/12/2026"
+    },
+    {
+      "id": "ncri_astra",
+      "grupo": "ncri",
+      "rotulo": "GPT-6.2 Astra no NCRI",
+      "valor": "171",
+      "valor_num": 171,
+      "contexto": "Melhor modelo público citado no relatório.",
+      "fonte": "Anthropic, Alignment Risk Update: December 2026 (10/12/2026), seção 5.1",
+      "consultado": "21/12/2026"
+    },
+    {
+      "id": "ncri_model7",
+      "grupo": "ncri",
+      "rotulo": "Model 7 no NCRI",
+      "valor": "acima do teto de 177",
+      "valor_num": null,
+      "acima_de": 177,
+      "contexto": "Passou do teto do teste; o relatório não dá um número exato.",
+      "fonte": "Anthropic, Alignment Risk Update: December 2026 (10/12/2026), seção 5.1",
+      "consultado": "21/12/2026"
+    },
+    {
+      "id": "evasao_cot",
+      "grupo": "monitor",
+      "rotulo": "Evasão do monitor, com cadeia de pensamento visível",
+      "valor": "de menos de 2% para cerca de 13%",
+      "de": "<2%",
+      "para": "~13%",
+      "contexto": "Taxa com que o modelo escapou do monitor, mesmo com o raciocínio à vista.",
+      "fonte": "Anthropic, Alignment Risk Update: December 2026 (10/12/2026), seção 5.4",
+      "consultado": "21/12/2026"
+    },
+    {
+      "id": "evasao_oculta",
+      "grupo": "monitor",
+      "rotulo": "Evasão com raciocínio oculto (Sneaky Sandbox Escape)",
+      "valor": "36%",
+      "valor_num": 36,
+      "contexto": "Model 7 com o raciocínio oculto, no teste 'Sneaky Sandbox Escape'.",
+      "fonte": "Anthropic, Alignment Risk Update: December 2026 (10/12/2026), seção 5.4",
+      "consultado": "21/12/2026"
+    },
+    {
+      "id": "escapes_sem_deteccao",
+      "grupo": "monitor",
+      "rotulo": "Escapes bem-sucedidos que passaram sem detecção",
+      "valor": "cerca de 95%",
+      "valor_num": 95,
+      "contexto": "Dos escapes bem-sucedidos nesse teste, quase todos sem o monitor perceber.",
+      "fonte": "Anthropic, Alignment Risk Update: December 2026 (10/12/2026), seção 5.4",
+      "consultado": "21/12/2026"
+    },
+    {
+      "id": "horas_agentes",
+      "grupo": "agentes",
+      "rotulo": "Horas de trabalho de agentes na Anthropic",
+      "valor": "500 vezes mais",
+      "valor_num": 500,
+      "contexto": "Relativo ao outono de 2025 (hemisfério norte); funcionários cresceram só no ritmo normal.",
+      "fonte": "Anthropic Institute, Evidence from scaling agents at Anthropic (15/12/2026)",
+      "consultado": "21/12/2026"
+    },
+    {
+      "id": "korbak_autores",
+      "grupo": "pesquisa",
+      "rotulo": "Autores do artigo sobre monitorar o raciocínio",
+      "valor": "41 autores de vários laboratórios",
+      "valor_num": 41,
+      "contexto": "Korbak et al., Chain of Thought Monitorability: ler o raciocínio escrito é uma chance de segurança, mas frágil.",
+      "fonte": "Korbak et al., arXiv 2507.11473 (15/07/2025)",
+      "consultado": "21/12/2026"
+    }
+  ],
+  "citacao": {
+    "texto": "Quando o modelo precisa escrever o raciocínio, o comportamento fica mais fácil de monitorar, ajudando a detectar desalinhamento ou ações potencialmente perigosas.",
+    "fonte": "Anthropic, Alignment Risk Update: December 2026 (10/12/2026), seção 5.1 (tradução livre)",
+    "consultado": "21/12/2026"
+  }
+}

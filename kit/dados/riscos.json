@@ -1,0 +1,35 @@
+{
+  "titulo": "Raciocinar sem escrever: vantagens potenciais × riscos",
+  "nota": "Comparação neutra. Vantagens são potenciais (o kit não mede nenhuma). Os riscos são sobre o que fica mais difícil de supervisionar, não sobre a IA querer algo.",
+  "consultado": "21/12/2026",
+  "linhas": [
+    {
+      "vantagem": "Respostas mais rápidas",
+      "risco": "Menos transparência",
+      "explica": "Sem os passos escritos, não dá para ver como chegou à resposta.",
+      "fonte": "Korbak et al., arXiv 2507.11473 (15/07/2025)",
+      "consultado": "21/12/2026"
+    },
+    {
+      "vantagem": "Menos tokens, custo menor",
+      "risco": "Auditoria mais difícil",
+      "explica": "Não sobra rastro do raciocínio para revisar depois de um problema.",
+      "fonte": "Korbak et al., arXiv 2507.11473 (15/07/2025)",
+      "consultado": "21/12/2026"
+    },
+    {
+      "vantagem": "Resolve problemas difíceis calada",
+      "risco": "Supervisão mais difícil",
+      "explica": "O monitor que lê o raciocínio fica sem o que ler.",
+      "fonte": "Anthropic, Alignment Risk Update: December 2026 (10/12/2026), seções 5.1 e 5.4",
+      "consultado": "21/12/2026"
+    },
+    {
+      "vantagem": "Agentes fazem mais horas de trabalho",
+      "risco": "Menos olhos por hora de trabalho",
+      "explica": "Na Anthropic, as horas de agentes cresceram 500 vezes; os funcionários, no ritmo normal.",
+      "fonte": "Anthropic Institute, Evidence from scaling agents at Anthropic (15/12/2026)",
+      "consultado": "21/12/2026"
+    }
+  ]
+}

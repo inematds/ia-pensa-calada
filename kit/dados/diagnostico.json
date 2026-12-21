@@ -1,0 +1,31 @@
+{
+  "titulo": "Sua supervisão depende de ler o raciocínio ou de conferir as ações?",
+  "perguntas": [
+    {"id": "q1", "texto": "Você escreve antes o critério 'está pronto quando…'?", "bom": "s",
+     "passo": "Antes de cada tarefa, escreva 'está pronto quando…' com algo que dá para conferir."},
+    {"id": "q2", "texto": "Você aprova a tarefa lendo a explicação que a IA escreveu?", "bom": "n",
+     "passo": "Pare de aprovar pela explicação: aprove pelo que mudou de verdade."},
+    {"id": "q3", "texto": "Você confere quais arquivos a IA criou ou alterou?", "bom": "s",
+     "passo": "Liste os arquivos que a IA criou ou alterou (diff) em toda entrega."},
+    {"id": "q4", "texto": "Você sabe quais ferramentas a IA pode usar?", "bom": "s",
+     "passo": "Escreva a lista de ferramentas permitidas e bloqueie o resto."},
+    {"id": "q5", "texto": "Você sabe para quais sites ou serviços a IA pode mandar dados?", "bom": "s",
+     "passo": "Defina os domínios permitidos e registre cada acesso à rede."},
+    {"id": "q6", "texto": "Você aceita 'testes passaram' sem ver o resultado?", "bom": "n",
+     "passo": "Toda afirmação da IA precisa apontar para uma evidência: log, saída, arquivo."},
+    {"id": "q7", "texto": "Fica registro de tudo que o agente executou?", "bom": "s",
+     "passo": "Guarde o registro das ações (comandos, ferramentas, rede) de cada execução."},
+    {"id": "q8", "texto": "Seu único alarme é procurar palavras estranhas no raciocínio?", "bom": "n",
+     "passo": "Troque o alarme de palavras por regras sobre ações: caminho, ferramenta, domínio."},
+    {"id": "q9", "texto": "Alguém confere as consequências fora da tela (e-mail, pagamento, deploy)?", "bom": "s",
+     "passo": "Ação com consequência fora da tela passa por aprovação humana antes."},
+    {"id": "q10", "texto": "Quando surge um caso novo, você vira regra ou teste?", "bom": "s",
+     "passo": "Cada problema novo vira uma regra da política ou um teste."}
+  ],
+  "niveis": [
+    {"min": 0, "nome": "Lê o raciocínio", "texto": "Sua supervisão depende quase toda de ler o que a IA diz que pensou."},
+    {"min": 4, "nome": "Misto", "texto": "Você já confere algumas ações, mas ainda confia muito na explicação."},
+    {"min": 7, "nome": "Confere ações", "texto": "Sua supervisão olha o que a IA fez. Falta pouco."},
+    {"min": 10, "nome": "Confere ações e evidências", "texto": "Você confere ações e evidências. Mantenha a política atualizada."}
+  ]
+}

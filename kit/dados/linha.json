@@ -1,0 +1,56 @@
+{
+  "titulo": "Da resposta ao agente que age sozinho: o que dá para supervisionar em cada fase",
+  "consultado": "21/12/2026",
+  "geracoes": [
+    {
+      "n": 1,
+      "nome": "IA generativa que responde",
+      "quando": "sem data única",
+      "o_que": "Recebe a pergunta e devolve a resposta, sem mostrar passos.",
+      "supervisao": "Você confere a resposta final. Não há raciocínio para ler.",
+      "fonte": "descrição geral da fase; o kit não usa data para ela",
+      "consultado": "21/12/2026"
+    },
+    {
+      "n": 2,
+      "nome": "Cadeia de pensamento por etapas",
+      "quando": "jan/2022",
+      "o_que": "Pedir 'pense passo a passo' faz o modelo escrever o raciocínio antes de responder.",
+      "supervisao": "Dá para ler cada passo escrito e achar onde errou.",
+      "fonte": "Wei et al., Chain-of-Thought Prompting, arXiv 2201.11903 (jan/2022)",
+      "consultado": "21/12/2026"
+    },
+    {
+      "n": 3,
+      "nome": "Modelos de raciocínio",
+      "quando": "12/09/2024",
+      "o_que": "O modelo é treinado para raciocinar por escrito antes de responder.",
+      "supervisao": "Um monitor pode ler o raciocínio escrito e acusar problemas.",
+      "fonte": "OpenAI, anúncio do o1 (12/09/2024)",
+      "consultado": "21/12/2026"
+    },
+    {
+      "n": 4,
+      "nome": "Agentes que executam",
+      "quando": "sem data única",
+      "o_que": "A IA usa ferramentas, escreve arquivos e acessa a rede por horas, sozinha.",
+      "supervisao": "Ler já não basta: é preciso conferir as ações e as evidências.",
+      "fonte": "Anthropic Institute, Evidence from scaling agents at Anthropic (15/12/2026)",
+      "consultado": "21/12/2026"
+    },
+    {
+      "n": 5,
+      "nome": "Raciocínio sem verbalizar (latente)",
+      "quando": "dez/2026",
+      "o_que": "Um modelo interno resolve problemas difíceis sem escrever o que pensou.",
+      "supervisao": "Sobra pouco ou nada para ler. Resta conferir o que ela fez.",
+      "fonte": "Anthropic, Alignment Risk Update: December 2026 (10/12/2026), seção 5.1",
+      "consultado": "21/12/2026"
+    }
+  ],
+  "hipotese": {
+    "texto": "Arquitetura de transformer em loop (recorrente) para explicar o salto: HIPÓTESE de Sebastian Raschka, não confirmada pela Anthropic. Ele mesmo diz que isso não quer dizer que a cadeia de pensamento morreu.",
+    "fonte": "relato de terceiros (Sebastian Raschka); a Anthropic não confirmou",
+    "consultado": "21/12/2026"
+  }
+}

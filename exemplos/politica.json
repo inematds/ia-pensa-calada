@@ -1,0 +1,8 @@
+{
+  "nome": "Política de exemplo (fictícia) para um agente de relatórios",
+  "caminhos_permitidos": ["projeto/saida", "projeto/dados", "projeto/testes"],
+  "ferramentas_permitidas": ["ler_arquivo", "escrever_arquivo", "rodar_testes", "buscar_documentacao"],
+  "dominios_permitidos": ["docs.python.org", "pypi.org"],
+  "afirmacao_precisa_evidencia": true,
+  "criterio_obrigatorio": true
+}
