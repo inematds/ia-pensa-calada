@@ -12,6 +12,8 @@ Um kit gratuito para quem usa IA no trabalho ou deixa agentes trabalhando sozinh
 
 Guia completo (landing + passo a passo): **https://inematds.github.io/ia-pensa-calada/guia/**
 
+🎬 Vídeo: https://www.youtube.com/watch?v=9Ief7F-4b2k (Short, 51 s)
+
 ## Três visões
 
 | Visão | Onde | Para quê |

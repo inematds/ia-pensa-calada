@@ -12,6 +12,8 @@ Un kit gratuito para quienes usan IA en el trabajo o dejan que sus agentes traba
 
 Guía completa (página de presentación + instrucciones paso a paso): **https://inematds.github.io/ia-pensa-calada/guia/es/**
 
+🎬 Vídeo: https://www.youtube.com/watch?v=9Ief7F-4b2k (Short, 51 s, en portugués)
+
 ## Tres perspectivas
 
 | Perspectiva | Dónde | Para qué |

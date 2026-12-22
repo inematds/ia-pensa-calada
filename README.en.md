@@ -12,6 +12,8 @@ A free kit for anyone who uses AI at work or lets agents work on their own. In D
 
 Complete guide (landing page + walkthrough): **https://inematds.github.io/ia-pensa-calada/guia/en/**
 
+🎬 Video: https://www.youtube.com/watch?v=9Ief7F-4b2k (Short, 51 s, in Portuguese)
+
 ## Three views
 
 | View | Where | Purpose |
