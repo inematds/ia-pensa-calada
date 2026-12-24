@@ -45,6 +45,26 @@ Leia o repositório https://github.com/inematds/ia-pensa-calada (o README, o PLA
 
 O kit não é da Anthropic nem afirma que a IA "tem intenções". Ele fala do que fica difícil de supervisionar e de como somar duas camadas: ler o que vier escrito e conferir o que foi feito.
 
+## O que vem no kit
+
+Este kit serve para você conferir o que a IA fez, com regras e provas, em vez de aprovar a entrega só pela explicação que ela escreveu. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Verificador de entregas](kit/verifica.py)**: lê o registro do que a IA fez, compara com as suas regras e as provas, e mostra aprovada ou reprovada, com nota.
+- **[Simulação dos dois vigias](kit/monitor.py)**: compara, em casos inventados, um vigia que lê o raciocínio e outro que confere as ações, e mostra o que cada um pegou.
+- **[Diagnóstico de 10 perguntas](kit/diagnostico.py)**: pergunta como você supervisiona a IA hoje e mostra o seu nível, com até 3 próximos passos.
+- **[Linha do tempo dos modelos](kit/dados/linha.json)**: mostra 5 gerações de IA e o que dá para supervisionar em cada uma, com a fonte de cada informação.
+- **[Números com fonte](kit/dados/numeros.json)**: reúne os números publicados pela Anthropic e por pesquisadores, cada um com explicação, fonte e data da consulta.
+- **[Vantagens e riscos](kit/dados/riscos.json)**: põe lado a lado 4 vantagens possíveis e 4 riscos de a IA raciocinar sem escrever, com fonte.
+
+**O que vem junto**
+
+- **[Lista de regras de exemplo](exemplos/politica.json)**: mostra como dizer quais pastas, ferramentas e sites a IA pode usar; serve de modelo para a sua lista.
+- **[8 entregas de exemplo](exemplos/execucoes)**: traz 3 entregas boas e 5 com problema, todas inventadas; uma das ruins passa no verificador e mostra o limite dele.
+- **[Playbook](PLAYBOOK.md)**: ensina a construir o kit desde a pasta vazia e a usar o verificador com o seu agente (IA que trabalha sozinha).
+- **[33 testes automáticos](tests/test_kit.py)**: confere se as peças do kit funcionam como esperado no seu computador e se os números têm fonte e data.
+
 ---
 
 ## O processo, do início ao fim

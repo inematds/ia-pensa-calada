@@ -45,6 +45,26 @@ Read the repository at https://github.com/inematds/ia-pensa-calada (the README, 
 
 The kit is independent of Anthropic and makes no claims about whether AI "has intentions". It covers what becomes harder to supervise and how to combine two layers: read any reasoning the AI writes out and check what it did.
 
+## What’s in the kit
+
+This kit helps you check what the AI did using rules and evidence instead of approving the work based solely on the AI’s written explanation. Here’s what you get:
+
+**The main parts**
+
+- **[Submission verifier](kit/verifica.py)**: reads the log of what the AI did, checks its actions against your rules and the evidence, and reports PASS or FAIL with a score.
+- **[Two-check simulation](kit/monitor.py)**: uses made-up examples to compare reading the AI’s reasoning with checking its actions and shows what each check catches.
+- **[10-question assessment](kit/diagnostico.py)**: asks how you supervise the AI today, shows your current level, and suggests up to three next steps.
+- **[Timeline of AI models](kit/dados/linha.json)**: shows five generations of AI and what you can supervise in each one, with a source for each fact.
+- **[The numbers and their sources](kit/dados/numeros.json)**: brings together figures published by Anthropic and other researchers, with an explanation, a source, and the date each source was accessed.
+- **[Benefits and risks](kit/dados/riscos.json)**: compares four potential benefits and four risks of the AI thinking silently, with sources.
+
+**What’s included**
+
+- **[Sample rules](exemplos/politica.json)**: shows how to specify which folders, tools, and websites the AI can use and gives you a template for your own rules.
+- **[8 sample submissions](exemplos/execucoes)**: includes 3 good submissions and 5 problematic ones, all made up. The verifier passes 4 and fails 4. Example r6 shows the limitation: it passes even though it has a problem.
+- **[Playbook](PLAYBOOK.en.md)**: walks you through building the kit from an empty folder and using the verifier with your AI agent, which can work on its own.
+- **[33 automated tests](tests/test_kit.py)**: checks that the kit’s parts work as expected on your computer and that each figure has a source and date.
+
 ---
 
 ## The process, from start to finish

@@ -45,6 +45,26 @@ Lee el repositorio https://github.com/inematds/ia-pensa-calada (el README, el PL
 
 El kit es independiente de Anthropic y se centra en qué resulta difícil de supervisar, sin atribuir "intenciones" a la IA. Propone combinar dos capas: leer el razonamiento que quede por escrito y comprobar lo que hizo la IA.
 
+## Qué incluye el kit
+
+Este kit te ayuda a verificar lo que hizo la IA usando el registro de sus acciones, tus reglas y las pruebas, en vez de aprobar la entrega solo por la explicación que escribió. Para eso, recibes lo siguiente:
+
+**Las partes principales**
+
+- **[Verificador de entregas](kit/verifica.py)**: lee el registro de lo que hizo la IA, contrasta sus acciones con tus reglas y las pruebas, e indica si aprueba o rechaza la entrega y qué puntaje le da.
+- **[Simulación de las dos formas de revisión](kit/monitor.py)**: compara, con casos inventados, la lectura del razonamiento y la verificación de las acciones, y muestra qué detecta cada una.
+- **[Diagnóstico de 10 preguntas](kit/diagnostico.py)**: te pregunta cómo supervisas hoy a la IA, te muestra tu nivel y te sugiere hasta 3 próximos pasos.
+- **[Línea del tiempo de los modelos](kit/dados/linha.json)**: muestra 5 generaciones de IA y qué puedes supervisar en cada una, con la fuente de cada dato.
+- **[Cifras con fuente](kit/dados/numeros.json)**: reúne las cifras publicadas por Anthropic y por investigadores, cada una con su explicación, fuente y fecha de consulta.
+- **[Ventajas y riesgos](kit/dados/riscos.json)**: compara 4 posibles ventajas y 4 riesgos de que la IA razone sin escribir lo que piensa, con sus fuentes.
+
+**Qué más incluye**
+
+- **[Lista de reglas de ejemplo](exemplos/politica.json)**: te muestra cómo indicar qué carpetas, herramientas y sitios puede usar la IA y te sirve de modelo para crear tu propia lista.
+- **[8 entregas de ejemplo](exemplos/execucoes)**: incluye 3 entregas correctas y 5 problemáticas, todas inventadas. El verificador aprueba 4 y rechaza 4. La entrega r6 es problemática y aun así pasa, lo que muestra una limitación del verificador.
+- **[Playbook](PLAYBOOK.es.md)**: te enseña a construir el kit desde una carpeta vacía y a usar el verificador con tu agente, una IA que trabaja por su cuenta.
+- **[33 pruebas automatizadas](tests/test_kit.py)**: comprueban que las partes del kit funcionen como se espera en tu computadora y que las cifras tengan fuente y fecha.
+
 ---
 
 ## El proceso, de principio a fin
