@@ -45,6 +45,13 @@ Read the repository at https://github.com/inematds/ia-pensa-calada (the README, 
 
 The kit is independent of Anthropic and makes no claims about whether AI "has intentions". It covers what becomes harder to supervise and how to combine two layers: read any reasoning the AI writes out and check what it did.
 
+## How much it costs
+
+The guide and the kit are free, and the kit doesn't charge for use. All you need is a computer with Python. If you want the AI to install, run, and explain everything, use your Claude Code or Codex subscription: check the price on the official website.
+
+- **🧠 AI:** Reads the kit, explains it in plain language, runs each part with your permission, and helps you build your list of rules. This uses your plan's limit.
+- **⚙️ Software, no AI:** The timeline, figures, risks, simulation, checker, assessment, and tests run on your computer, offline and without using any AI.
+
 ## What’s in the kit
 
 This kit helps you check what the AI did using rules and evidence instead of approving the work based solely on the AI’s written explanation. Here’s what you get:

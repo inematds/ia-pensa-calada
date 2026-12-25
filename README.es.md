@@ -45,6 +45,13 @@ Lee el repositorio https://github.com/inematds/ia-pensa-calada (el README, el PL
 
 El kit es independiente de Anthropic y se centra en qué resulta difícil de supervisar, sin atribuir "intenciones" a la IA. Propone combinar dos capas: leer el razonamiento que quede por escrito y comprobar lo que hizo la IA.
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos, y el kit no cobra por uso. Solo necesitas una computadora con Python. Si quieres que la IA instale, ejecute y explique todo, usa tu suscripción de Claude Code o de Codex: consulta el precio en el sitio oficial.
+
+- **🧠 IA:** Lee el kit, lo explica en lenguaje sencillo, ejecuta las partes con tu permiso y te ayuda a armar tu lista de reglas. Esto consume el límite de tu plan.
+- **⚙️ Programa, sin IA:** La línea de tiempo, las cifras, los riesgos, la simulación, el verificador, el diagnóstico y las pruebas se ejecutan en tu computadora, sin internet y sin gastar IA.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a verificar lo que hizo la IA usando el registro de sus acciones, tus reglas y las pruebas, en vez de aprobar la entrega solo por la explicación que escribió. Para eso, recibes lo siguiente:
